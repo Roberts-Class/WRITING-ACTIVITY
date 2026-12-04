@@ -6,92 +6,167 @@
     <title>Grade 7 English Writing Worksheet</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter -->
+    <!-- Google Fonts: Plus Jakarta Sans, Fredoka (playful display), & Noto Sans TC (Traditional Chinese) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                        sans: ['"Plus Jakarta Sans"', '"Noto Sans TC"', 'system-ui', 'sans-serif'],
+                        display: ['"Fredoka"', '"Noto Sans TC"', 'system-ui', 'sans-serif'],
                     }
                 }
             }
         }
     </script>
     <style>
-        /* Keep the app locked to the viewport in landscape without vertical page scrolling */
+        /* Landscape full-viewport lock */
         html, body {
             height: 100%;
             width: 100%;
             overflow: hidden;
         }
-        /* Subtle custom scrollbar only if needed on very small mobile screens */
+
+        /* Vibrant playful pastel mesh background */
+        .app-bg {
+            background-color: #f4f3ff;
+            background-image:
+                radial-gradient(at 0% 0%, rgba(129, 140, 248, 0.28) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(244, 114, 182, 0.24) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(45, 212, 191, 0.25) 0px, transparent 50%),
+                radial-gradient(at 0% 100%, rgba(251, 191, 36, 0.24) 0px, transparent 50%);
+        }
+
+        /* Smooth slide-in animation when navigating questions */
+        @keyframes slideFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px) scale(0.99);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        .slide-animate {
+            animation: slideFadeIn 0.22s ease-out;
+        }
+
+        /* Dynamic text zoom target inside slides & dashboard */
+        .zoomable-text {
+            font-size: var(--user-font-scale, 100%);
+        }
+
+        /* Sleek thin scrollbar if user zooms text very large */
         .thin-scroll::-webkit-scrollbar {
             width: 6px;
             height: 6px;
         }
         .thin-scroll::-webkit-scrollbar-thumb {
-            background-color: rgba(148, 163, 184, 0.5);
+            background-color: rgba(99, 102, 241, 0.35);
             border-radius: 9999px;
         }
     </style>
 </head>
-<body class="h-screen w-screen overflow-hidden flex flex-col bg-slate-100 text-slate-800 font-sans antialiased selection:bg-indigo-100 selection:text-indigo-800">
+<body class="h-screen w-screen overflow-hidden flex flex-col app-bg text-slate-800 font-sans antialiased selection:bg-fuchsia-200 selection:text-fuchsia-900">
 
-    <!-- Compact Top Bar -->
-    <header class="h-14 shrink-0 bg-white border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between gap-3 shadow-xs z-30">
-        <div class="flex items-center gap-3 min-w-0">
+    <!-- Vibrant Top Control Bar -->
+    <header class="h-16 shrink-0 bg-white/85 backdrop-blur-md border-b border-white/80 px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-3 shadow-sm z-30">
+        <!-- Left: Logo & Title -->
+        <div class="flex items-center gap-2.5 min-w-0">
             <button id="homeLogoBtn" type="button" class="flex items-center gap-2.5 text-left group cursor-pointer focus:outline-none">
-                <div class="w-9 h-9 rounded-xl bg-indigo-600 group-hover:bg-indigo-700 text-white flex items-center justify-center font-extrabold text-sm shadow-sm transition">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 group-hover:scale-105 text-white flex items-center justify-center font-display font-bold text-base shadow-md transition">
                     G7
                 </div>
-                <div class="truncate">
-                    <h1 class="text-sm sm:text-base font-extrabold text-slate-900 leading-tight truncate">Grade 7 English Writing Lesson</h1>
-                    <p id="headerSubtitle" class="text-xs text-slate-500 hidden sm:block truncate">Select a category box to begin</p>
+                <div class="min-w-0">
+                    <h1 id="appMainTitle" class="font-display text-base sm:text-lg font-bold bg-gradient-to-r from-indigo-700 via-purple-700 to-pink-600 bg-clip-text text-transparent leading-tight truncate">
+                        Grade 7 English Writing Studio
+                    </h1>
+                    <p id="headerSubtitle" class="text-[11px] sm:text-xs font-medium text-slate-500 hidden sm:block truncate">
+                        Choose a colorful category box to start
+                    </p>
                 </div>
             </button>
         </div>
 
-        <!-- Right Controls -->
-        <div class="flex items-center gap-2 shrink-0">
-            <button id="backToCategoriesBtn" type="button" class="hidden items-center gap-1.5 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 transition cursor-pointer">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
-                <span>Categories</span>
+        <!-- Right: Text Size (- / +), Traditional Chinese Translate, Categories, Student Info, Reset -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+
+            <!-- Text Size Controls (- / +) -->
+            <div class="flex items-center bg-slate-100/90 border border-slate-200 rounded-2xl p-1 shadow-2xs" title="Adjust Text Size">
+                <button id="fontDecreaseBtn" type="button" aria-label="Make text smaller"
+                    class="w-8 h-8 rounded-xl bg-white hover:bg-indigo-50 hover:text-indigo-700 active:scale-95 text-slate-700 font-extrabold text-sm flex items-center justify-center shadow-2xs transition cursor-pointer">
+                    A&minus;
+                </button>
+                <button id="fontResetBtn" type="button" title="Reset text size"
+                    class="px-2 text-xs font-bold text-slate-600 hover:text-indigo-600 cursor-pointer hidden md:inline-block min-w-[44px] text-center">
+                    100%
+                </button>
+                <button id="fontIncreaseBtn" type="button" aria-label="Make text bigger"
+                    class="w-8 h-8 rounded-xl bg-white hover:bg-indigo-50 hover:text-indigo-700 active:scale-95 text-slate-700 font-extrabold text-sm flex items-center justify-center shadow-2xs transition cursor-pointer">
+                    A+
+                </button>
+            </div>
+
+            <!-- Traditional Chinese Translation Toggle Button -->
+            <button id="translateBtn" type="button"
+                class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-500 hover:to-orange-600 active:scale-95 text-white font-bold text-xs sm:text-sm shadow-sm border-b-2 border-orange-600/60 transition cursor-pointer">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/>
+                </svg>
+                <span id="translateBtnLabel">繁體中文</span>
             </button>
 
-            <button id="studentInfoBtn" type="button" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">
-                <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
-                <span class="hidden sm:inline" id="studentInfoBtnLabel">Student Info</span>
+            <!-- Back to Categories Button (shown inside activities) -->
+            <button id="backToCategoriesBtn" type="button"
+                class="hidden items-center gap-1.5 text-xs sm:text-sm font-bold px-3 sm:px-3.5 py-2 rounded-2xl bg-indigo-100 hover:bg-indigo-200 text-indigo-800 transition cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+                <span id="backBtnLabel">Categories</span>
             </button>
 
-            <button id="resetAllBtn" type="button" class="text-xs sm:text-sm font-medium px-3 py-2 rounded-xl bg-slate-100 hover:bg-rose-50 hover:text-rose-700 text-slate-700 transition cursor-pointer">
-                Reset
+            <!-- Student Info Button -->
+            <button id="studentInfoBtn" type="button"
+                class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold px-2.5 sm:px-3 py-2 rounded-2xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 shadow-2xs transition cursor-pointer">
+                <svg class="w-4 h-4 text-indigo-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                <span class="hidden lg:inline" id="studentInfoBtnLabel">Student</span>
+            </button>
+
+            <!-- Reset Button -->
+            <button id="resetAllBtn" type="button"
+                class="text-xs sm:text-sm font-semibold px-2.5 sm:px-3 py-2 rounded-2xl bg-white hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 text-slate-600 border border-slate-200 shadow-2xs transition cursor-pointer">
+                <span id="resetBtnLabel">Reset</span>
             </button>
         </div>
     </header>
 
-    <!-- MAIN VIEWPORT STAGE (No vertical page scrolling) -->
+    <!-- MAIN VIEWPORT STAGE (Landscape, no vertical page scrolling) -->
     <main class="flex-1 min-h-0 overflow-hidden relative flex flex-col">
 
         <!-- ===================================================================
-             VIEW 1: CATEGORY SELECTION DASHBOARD (Boxes to choose from)
+             VIEW 1: COLORFUL CATEGORY SELECTION DASHBOARD
              =================================================================== -->
         <section id="homeView" class="flex-1 min-h-0 p-4 sm:p-5 lg:p-6 flex flex-col max-w-7xl w-full mx-auto overflow-y-auto md:overflow-hidden thin-scroll">
-            <!-- Compact Welcome Strip -->
-            <div class="shrink-0 mb-3 sm:mb-4 flex flex-wrap items-center justify-between gap-2">
+            <!-- Hero Welcome Strip -->
+            <div class="shrink-0 mb-3 sm:mb-4 flex flex-wrap items-center justify-between gap-2 bg-white/75 backdrop-blur-sm border border-white rounded-3xl px-5 py-3 shadow-xs">
                 <div>
-                    <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Choose a Category &amp; Activity</h2>
-                    <p class="text-xs sm:text-sm text-slate-500">All 10 activities are organized into 4 skill categories. Click any activity box to start.</p>
+                    <h2 id="homeHeading" class="font-display text-lg sm:text-2xl font-bold text-slate-900 flex items-center gap-2">
+                        <span>Pick Your Writing Challenge!</span>
+                    </h2>
+                    <p id="homeSubheading" class="text-xs sm:text-sm text-slate-600 font-medium">
+                        Explore 4 colorful skill zones &bull; 10 interactive writing activities
+                    </p>
                 </div>
-                <div class="text-xs font-semibold text-indigo-700 bg-indigo-50 border border-indigo-200 px-3 py-1.5 rounded-full">
-                    Tip: Use &larr; / &rarr; arrow keys or swipe inside activities
+                <div class="flex items-center gap-2">
+                    <span id="tipBadge" class="text-xs font-bold text-purple-700 bg-purple-100 border border-purple-200 px-3.5 py-1.5 rounded-full">
+                        Use &larr; / &rarr; keys or swipe slides
+                    </span>
                 </div>
             </div>
 
-            <!-- 2x2 Landscape Grid of Category Boxes -->
+            <!-- 2x2 Vibrant Landscape Grid of Category Boxes -->
             <div id="categoriesGrid" class="flex-1 min-h-0 grid grid-cols-1 md:grid-cols-2 gap-4">
                 <!-- Rendered dynamically by JS -->
             </div>
@@ -102,41 +177,42 @@
              =================================================================== -->
         <section id="activityView" class="hidden flex-1 min-h-0 p-3 sm:p-5 flex-col max-w-6xl w-full mx-auto overflow-hidden">
 
-            <!-- Activity Title & Instructions Strip -->
-            <div class="shrink-0 mb-3 flex flex-wrap items-center justify-between gap-2 bg-white rounded-2xl px-4 py-2.5 border border-slate-200 shadow-xs">
-                <div class="flex items-center gap-2.5 min-w-0">
-                    <span id="actCategoryBadge" class="shrink-0 text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-800">
+            <!-- Activity Title & Instructions Banner -->
+            <div id="activityBanner" class="shrink-0 mb-3 flex flex-wrap items-center justify-between gap-2 rounded-3xl px-4 sm:px-5 py-3 text-white shadow-md bg-gradient-to-r from-indigo-600 to-purple-600">
+                <div class="flex items-center gap-3 min-w-0">
+                    <span id="actCategoryBadge" class="shrink-0 text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-white/25 backdrop-blur-xs text-white border border-white/30">
                         Category
                     </span>
                     <div class="min-w-0">
-                        <h2 id="actTitle" class="text-sm sm:text-base font-extrabold text-slate-900 truncate">Activity Title</h2>
-                        <p id="actInstructions" class="text-xs text-slate-500 truncate">Instructions go here</p>
+                        <h2 id="actTitle" class="font-display text-base sm:text-lg font-bold leading-tight truncate">Activity Title</h2>
+                        <p id="actInstructions" class="text-xs sm:text-sm text-white/90 truncate">Instructions go here</p>
                     </div>
                 </div>
 
                 <!-- Quick Item Jump Dropdown -->
                 <div class="flex items-center gap-2 shrink-0">
-                    <label for="itemJumpSelect" class="text-xs font-semibold text-slate-500 hidden sm:inline">Go to:</label>
-                    <select id="itemJumpSelect" class="text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl px-3 py-1.5 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer">
+                    <label for="itemJumpSelect" id="jumpLabel" class="text-xs font-bold text-white/90 hidden sm:inline">Jump:</label>
+                    <select id="itemJumpSelect" class="text-xs sm:text-sm font-bold bg-white/20 hover:bg-white/30 text-white rounded-xl px-3 py-1.5 border border-white/30 focus:outline-none focus:ring-2 focus:ring-white cursor-pointer [&>option]:text-slate-900">
                     </select>
                 </div>
             </div>
 
             <!-- Central Landscape Slide Card -->
-            <div id="slideStage" class="flex-1 min-h-0 bg-white rounded-3xl shadow-md border border-slate-200 p-5 sm:p-7 flex flex-col justify-between overflow-y-auto md:overflow-hidden thin-scroll relative">
-                <!-- Dynamic Slide Content -->
-                <div id="slideContent" class="flex-1 min-h-0 flex flex-col justify-center">
+            <div id="slideStage" class="flex-1 min-h-0 bg-white/95 backdrop-blur-sm rounded-[2rem] shadow-xl border-2 border-white p-5 sm:p-7 flex flex-col justify-between overflow-y-auto thin-scroll relative">
+                <!-- Dynamic Zoomable Slide Content -->
+                <div id="slideContent" class="flex-1 min-h-0 flex flex-col justify-center zoomable-text">
                     <!-- Rendered dynamically per question -->
                 </div>
 
                 <!-- Answer Reveal Banner (Hidden until Reveal button is clicked) -->
-                <div id="answerPanel" class="hidden shrink-0 mt-4 p-3.5 sm:p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-200 text-emerald-950 flex items-start gap-3">
-                    <div class="w-7 h-7 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0 mt-0.5">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <div id="answerPanel" class="hidden shrink-0 mt-4 p-4 rounded-2xl bg-gradient-to-r from-emerald-50 to-teal-50 border-2 border-emerald-300 text-emerald-950 flex items-start gap-3 shadow-sm slide-animate">
+                    <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
                     </div>
-                    <div class="min-w-0">
-                        <div class="text-xs font-bold uppercase tracking-wider text-emerald-700">Correct Answer</div>
-                        <div id="answerText" class="text-sm sm:text-base font-semibold text-emerald-950 mt-0.5 leading-snug"></div>
+                    <div class="min-w-0 flex-1 zoomable-text">
+                        <div id="answerHeaderLabel" class="text-xs font-extrabold uppercase tracking-wider text-emerald-700">Correct Answer</div>
+                        <div id="answerText" class="text-[1.05em] font-bold text-emerald-950 mt-0.5 leading-snug"></div>
+                        <div id="answerZhText" class="hidden text-[0.92em] font-semibold text-teal-800 mt-1"></div>
                     </div>
                 </div>
             </div>
@@ -144,30 +220,33 @@
             <!-- Bottom Landscape Navigation Bar (Previous / Reveal Answer / Next) -->
             <div class="shrink-0 mt-3 flex items-center justify-between gap-3">
                 <!-- Previous Button -->
-                <button id="prevBtn" type="button" class="inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-3 rounded-2xl bg-white hover:bg-slate-50 active:scale-[0.98] text-slate-800 font-bold text-sm sm:text-base border border-slate-300 shadow-xs transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
-                    <span>Previous</span>
+                <button id="prevBtn" type="button"
+                    class="inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-3 rounded-2xl bg-white hover:bg-slate-50 active:translate-y-0.5 text-slate-800 font-bold text-sm sm:text-base border-2 border-slate-200 border-b-4 shadow-sm transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                    <span id="prevBtnText">Previous</span>
                 </button>
 
                 <!-- Center: Progress & Reveal Answer Button -->
-                <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 flex-1 justify-center">
-                    <button id="revealAnswerBtn" type="button" class="inline-flex items-center justify-center gap-2 px-5 sm:px-7 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white font-bold text-sm sm:text-base shadow-sm transition cursor-pointer">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                <div class="flex items-center gap-3 sm:gap-5 flex-1 justify-center">
+                    <button id="revealAnswerBtn" type="button"
+                        class="inline-flex items-center justify-center gap-2 px-5 sm:px-7 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 active:translate-y-0.5 text-white font-bold text-sm sm:text-base border-b-4 border-teal-700 shadow-md transition cursor-pointer">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                         <span id="revealBtnText">Reveal Answer</span>
                     </button>
 
-                    <div class="hidden md:flex flex-col items-center min-w-[130px]">
-                        <span id="progressText" class="text-xs font-bold text-slate-600">Item 1 of 20</span>
-                        <div class="w-32 h-2 bg-slate-200 rounded-full overflow-hidden mt-1">
-                            <div id="progressBar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 5%"></div>
+                    <div class="hidden md:flex flex-col items-center min-w-[140px] bg-white/80 px-3.5 py-2 rounded-2xl border border-white shadow-xs">
+                        <span id="progressText" class="text-xs font-extrabold text-slate-700">Item 1 of 20</span>
+                        <div class="w-32 h-2.5 bg-slate-200 rounded-full overflow-hidden mt-1">
+                            <div id="progressBar" class="h-full bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 rounded-full transition-all duration-300" style="width: 5%"></div>
                         </div>
                     </div>
                 </div>
 
                 <!-- Next Button -->
-                <button id="nextBtn" type="button" class="inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white font-bold text-sm sm:text-base shadow-sm transition cursor-pointer">
+                <button id="nextBtn" type="button"
+                    class="inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-3 rounded-2xl bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 active:translate-y-0.5 text-white font-bold text-sm sm:text-base border-b-4 border-indigo-800 shadow-md transition cursor-pointer">
                     <span id="nextBtnText">Next</span>
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                 </button>
             </div>
         </section>
@@ -176,49 +255,49 @@
 
     <!-- Student Info Modal -->
     <div id="studentModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
-        <div class="bg-white rounded-3xl shadow-xl max-w-md w-full p-6 border border-slate-200">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full p-6 border-2 border-indigo-100">
             <div class="flex items-center justify-between mb-4">
-                <h3 class="text-lg font-extrabold text-slate-900">Student Information</h3>
-                <button id="closeStudentModalBtn" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 cursor-pointer">
+                <h3 id="modalStudentTitle" class="font-display text-xl font-bold text-indigo-900">Student Information</h3>
+                <button id="closeStudentModalBtn" type="button" class="p-1.5 rounded-xl hover:bg-slate-100 text-slate-500 cursor-pointer">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
                 </button>
             </div>
             <div class="space-y-3.5">
                 <div>
-                    <label for="studentName" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Name</label>
-                    <input id="studentName" type="text" placeholder="Enter your full name" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <label for="studentName" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Name / 姓名</label>
+                    <input id="studentName" type="text" placeholder="Enter your full name" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 text-sm focus:outline-none focus:border-indigo-500">
                 </div>
                 <div>
-                    <label for="studentClass" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Class</label>
-                    <input id="studentClass" type="text" placeholder="e.g., Grade 7A" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <label for="studentClass" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Class / 班級</label>
+                    <input id="studentClass" type="text" placeholder="e.g., Grade 7A" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 text-sm focus:outline-none focus:border-indigo-500">
                 </div>
                 <div>
-                    <label for="studentDate" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Date</label>
-                    <input id="studentDate" type="date" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <label for="studentDate" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Date / 日期</label>
+                    <input id="studentDate" type="date" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 text-sm focus:outline-none focus:border-indigo-500">
                 </div>
             </div>
             <div class="mt-6 flex justify-end">
-                <button id="saveStudentBtn" type="button" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white cursor-pointer">
+                <button id="saveStudentBtn" type="button" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white shadow-sm cursor-pointer">
                     Save &amp; Close
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- Custom Reset Confirmation Modal (No browser alert/confirm) -->
+    <!-- Custom Reset Confirmation Modal -->
     <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
-        <div class="bg-white rounded-3xl shadow-xl max-w-sm w-full p-6 border border-slate-200">
-            <h3 class="text-lg font-extrabold text-slate-900 mb-2">Reset All Answers?</h3>
-            <p class="text-sm text-slate-600 mb-6">This will clear all typed responses and selected choices across all 10 activities.</p>
+        <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-6 border-2 border-rose-100">
+            <h3 id="modalResetTitle" class="font-display text-xl font-bold text-slate-900 mb-2">Reset All Answers?</h3>
+            <p id="modalResetDesc" class="text-sm text-slate-600 mb-6">This will clear all typed responses and selected choices across all 10 activities.</p>
             <div class="flex justify-end gap-2">
-                <button id="cancelResetBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">Cancel</button>
-                <button id="confirmResetBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-bold bg-rose-600 hover:bg-rose-700 text-white cursor-pointer">Yes, Reset</button>
+                <button id="cancelResetBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">Cancel</button>
+                <button id="confirmResetBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-bold bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 text-white shadow-sm cursor-pointer">Yes, Reset</button>
             </div>
         </div>
     </div>
 
     <!-- Toast Notification -->
-    <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow-lg">
+    <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900/95 text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-2xl shadow-xl border border-white/10">
         Notification
     </div>
 
@@ -227,7 +306,7 @@
             'use strict';
 
             /* =========================================================================
-               1. CATEGORIES & COMPLETE WORKSHEET DATA (ALL 10 ACTIVITIES)
+               1. COMPLETE BILINGUAL DATA (ENGLISH + TRADITIONAL CHINESE 繁體中文)
                ========================================================================= */
 
             const activity2Paragraphs = [
@@ -236,360 +315,420 @@
                 'After lunch, we <span class="err-word">keep</span> the area clean by putting our rubbish in the dustbin. Before going home, we bought <span class="err-word">souviners</span> from a small shop. It was an <span class="err-word">unforgetable</span> day <span class="err-word">becaus</span> everyone had fun.'
             ];
 
+            const activity2ParagraphsZh = [
+                '上星期六，我的家人造訪了我們小鎮附近一座美麗的公園。天氣很宜人，所以我們決定去野餐。媽媽準備了三明治、香蕉和柳橙汁。出發前，她提醒我們要帶夾克。',
+                '在公園裡，哥哥和他的朋友打羽毛球，但他忘了帶球拍。妹妹拍了五顏六色的花朵和蝴蝶的照片。我們還在湖邊看到一大群鴨子。中午時，我們坐在樹蔭下吃午餐。',
+                '午餐後，我們把垃圾丟進垃圾桶，保持環境整潔。回家前，我們在一家小店買了紀念品。這是難忘的一天，因為每個人都玩得很開心。'
+            ];
+
             const ACTIVITIES = {
                 1: {
                     id: 1,
                     categoryId: 'spelling',
                     categoryName: 'Spelling & Proofreading',
+                    categoryNameZh: '拼字與校對',
                     title: 'Activity 1: Choose the Correct Spelling',
+                    titleZh: '活動一：選出正確的拼字',
                     shortTitle: 'Choose the Correct Spelling',
+                    shortTitleZh: '選出正確的拼字',
                     instructions: 'Choose the correctly spelled word in each item.',
+                    instructionsZh: '請在每一題中選出拼字正確的單字。',
                     type: 'mc-spelling',
+                    bannerGrad: 'from-rose-500 via-pink-500 to-orange-500',
                     items: [
-                        { id: 1, options: ['A. Beautiful', 'B. Beautifull', 'C. Beutiful'], answer: 'A. Beautiful' },
-                        { id: 2, options: ['A. Different', 'B. Diffrent', 'C. Differant'], answer: 'A. Different' },
-                        { id: 3, options: ['A. Favorite', 'B. Favourit', 'C. Favorate'], answer: 'A. Favorite' },
-                        { id: 4, options: ['A. Exercise', 'B. Exersize', 'C. Exercice'], answer: 'A. Exercise' },
-                        { id: 5, options: ['A. Vegetable', 'B. Vegatable', 'C. Vegetabel'], answer: 'A. Vegetable' },
-                        { id: 6, options: ['A. Wednesday', 'B. Wensday', 'C. Wednsday'], answer: 'A. Wednesday' },
-                        { id: 7, options: ['A. Because', 'B. Becaus', 'C. Beacause'], answer: 'A. Because' },
-                        { id: 8, options: ['A. Interesting', 'B. Intresting', 'C. Interisting'], answer: 'A. Interesting' },
-                        { id: 9, options: ['A. Library', 'B. Libary', 'C. Librery'], answer: 'A. Library' },
-                        { id: 10, options: ['A. Restaurant', 'B. Restarant', 'C. Resteraunt'], answer: 'A. Restaurant' },
-                        { id: 11, options: ['A. Together', 'B. Togather', 'C. Togethar'], answer: 'A. Together' },
-                        { id: 12, options: ['A. Tomorrow', 'B. Tommorow', 'C. Tomorow'], answer: 'A. Tomorrow' },
-                        { id: 13, options: ['A. Different', 'B. Diffrent', 'C. Defferent'], answer: 'A. Different' },
-                        { id: 14, options: ['A. Sandwich', 'B. Sandwhich', 'C. Sandwitch'], answer: 'A. Sandwich' },
-                        { id: 15, options: ['A. Favorite', 'B. Favoret', 'C. Faverite'], answer: 'A. Favorite' },
-                        { id: 16, options: ['A. Usually', 'B. Usualy', 'C. Usully'], answer: 'A. Usually' },
-                        { id: 17, options: ['A. Chocolate', 'B. Chocolatte', 'C. Choclate'], answer: 'A. Chocolate' },
-                        { id: 18, options: ['A. Beginning', 'B. Begining', 'C. Beggining'], answer: 'A. Beginning' },
-                        { id: 19, options: ['A. Surprise', 'B. Suprise', 'C. Surprize'], answer: 'A. Surprise' },
-                        { id: 20, options: ['A. Weather', 'B. Whether', 'C. Wether'], answer: 'A. Weather (Note: "B. Whether" is also spelled correctly with a different meaning)' }
+                        { id: 1, options: ['A. Beautiful', 'B. Beautifull', 'C. Beutiful'], answer: 'A. Beautiful', zh: '美麗的' },
+                        { id: 2, options: ['A. Different', 'B. Diffrent', 'C. Differant'], answer: 'A. Different', zh: '不同的' },
+                        { id: 3, options: ['A. Favorite', 'B. Favourit', 'C. Favorate'], answer: 'A. Favorite', zh: '最喜歡的' },
+                        { id: 4, options: ['A. Exercise', 'B. Exersize', 'C. Exercice'], answer: 'A. Exercise', zh: '運動；練習' },
+                        { id: 5, options: ['A. Vegetable', 'B. Vegatable', 'C. Vegetabel'], answer: 'A. Vegetable', zh: '蔬菜' },
+                        { id: 6, options: ['A. Wednesday', 'B. Wensday', 'C. Wednsday'], answer: 'A. Wednesday', zh: '星期三' },
+                        { id: 7, options: ['A. Because', 'B. Becaus', 'C. Beacause'], answer: 'A. Because', zh: '因為' },
+                        { id: 8, options: ['A. Interesting', 'B. Intresting', 'C. Interisting'], answer: 'A. Interesting', zh: '有趣的' },
+                        { id: 9, options: ['A. Library', 'B. Libary', 'C. Librery'], answer: 'A. Library', zh: '圖書館' },
+                        { id: 10, options: ['A. Restaurant', 'B. Restarant', 'C. Resteraunt'], answer: 'A. Restaurant', zh: '餐廳' },
+                        { id: 11, options: ['A. Together', 'B. Togather', 'C. Togethar'], answer: 'A. Together', zh: '一起' },
+                        { id: 12, options: ['A. Tomorrow', 'B. Tommorow', 'C. Tomorow'], answer: 'A. Tomorrow', zh: '明天' },
+                        { id: 13, options: ['A. Different', 'B. Diffrent', 'C. Defferent'], answer: 'A. Different', zh: '不同的' },
+                        { id: 14, options: ['A. Sandwich', 'B. Sandwhich', 'C. Sandwitch'], answer: 'A. Sandwich', zh: '三明治' },
+                        { id: 15, options: ['A. Favorite', 'B. Favoret', 'C. Faverite'], answer: 'A. Favorite', zh: '最喜歡的' },
+                        { id: 16, options: ['A. Usually', 'B. Usualy', 'C. Usully'], answer: 'A. Usually', zh: '通常' },
+                        { id: 17, options: ['A. Chocolate', 'B. Chocolatte', 'C. Choclate'], answer: 'A. Chocolate', zh: '巧克力' },
+                        { id: 18, options: ['A. Beginning', 'B. Begining', 'C. Beggining'], answer: 'A. Beginning', zh: '開始；開頭' },
+                        { id: 19, options: ['A. Surprise', 'B. Suprise', 'C. Surprize'], answer: 'A. Surprise', zh: '驚喜' },
+                        { id: 20, options: ['A. Weather', 'B. Whether', 'C. Wether'], answer: 'A. Weather (Note: "B. Whether" is also spelled correctly with a different meaning)', zh: '天氣（註：Whether 也是正確拼字，意為「是否」）' }
                     ]
                 },
                 2: {
                     id: 2,
                     categoryId: 'spelling',
                     categoryName: 'Spelling & Proofreading',
+                    categoryNameZh: '拼字與校對',
                     title: 'Activity 2: Find the Misspelled Words',
+                    titleZh: '活動二：找出拼錯的單字',
                     shortTitle: 'Find the Misspelled Words',
+                    shortTitleZh: '找出拼錯的單字',
                     instructions: 'Read the paragraph on the left. Find each misspelled word and write its correct spelling.',
+                    instructionsZh: '請仔細閱讀左側短文，找出拼錯的單字並寫出正確拼法。',
                     type: 'passage-errors',
+                    bannerGrad: 'from-rose-500 via-pink-500 to-orange-500',
                     items: [
-                        { id: 1, wrong: 'Saterday', correct: 'Saturday', answer: 'Saterday → Saturday' },
-                        { id: 2, wrong: 'famly', correct: 'family', answer: 'famly → family' },
-                        { id: 3, wrong: 'pleasent', correct: 'pleasant', answer: 'pleasent → pleasant' },
-                        { id: 4, wrong: 'sandwhiches', correct: 'sandwiches', answer: 'sandwhiches → sandwiches' },
-                        { id: 5, wrong: 'bannanas', correct: 'bananas', answer: 'bannanas → bananas' },
-                        { id: 6, wrong: 'juce', correct: 'juice', answer: 'juce → juice' },
-                        { id: 7, wrong: 'jacktes', correct: 'jackets', answer: 'jacktes → jackets' },
-                        { id: 8, wrong: 'badmington', correct: 'badminton', answer: 'badmington → badminton' },
-                        { id: 9, wrong: 'rackit', correct: 'racket', answer: 'rackit → racket' },
-                        { id: 10, wrong: 'pictuers', correct: 'pictures', answer: 'pictuers → pictures' },
-                        { id: 11, wrong: 'butterfies', correct: 'butterflies', answer: 'butterfies → butterflies' },
-                        { id: 12, wrong: 'shaddow', correct: 'shadow (or shade)', answer: 'shaddow → shadow (or shade)' },
-                        { id: 13, wrong: 'keep', correct: 'kept (past tense)', answer: 'keep → kept (past tense grammar fix)' },
-                        { id: 14, wrong: 'souviners', correct: 'souvenirs', answer: 'souviners → souvenirs' },
-                        { id: 15, wrong: 'unforgetable', correct: 'unforgettable', answer: 'unforgetable → unforgettable' },
-                        { id: 16, wrong: 'becaus', correct: 'because', answer: 'becaus → because' }
+                        { id: 1, wrong: 'Saterday', correct: 'Saturday', answer: 'Saterday → Saturday', zh: '提示：星期六' },
+                        { id: 2, wrong: 'famly', correct: 'family', answer: 'famly → family', zh: '提示：家人' },
+                        { id: 3, wrong: 'pleasent', correct: 'pleasant', answer: 'pleasent → pleasant', zh: '提示：宜人的、舒適的' },
+                        { id: 4, wrong: 'sandwhiches', correct: 'sandwiches', answer: 'sandwhiches → sandwiches', zh: '提示：三明治' },
+                        { id: 5, wrong: 'bannanas', correct: 'bananas', answer: 'bannanas → bananas', zh: '提示：香蕉' },
+                        { id: 6, wrong: 'juce', correct: 'juice', answer: 'juce → juice', zh: '提示：果汁' },
+                        { id: 7, wrong: 'jacktes', correct: 'jackets', answer: 'jacktes → jackets', zh: '提示：夾克、外套' },
+                        { id: 8, wrong: 'badmington', correct: 'badminton', answer: 'badmington → badminton', zh: '提示：羽毛球' },
+                        { id: 9, wrong: 'rackit', correct: 'racket', answer: 'rackit → racket', zh: '提示：球拍' },
+                        { id: 10, wrong: 'pictuers', correct: 'pictures', answer: 'pictuers → pictures', zh: '提示：照片' },
+                        { id: 11, wrong: 'butterfies', correct: 'butterflies', answer: 'butterfies → butterflies', zh: '提示：蝴蝶' },
+                        { id: 12, wrong: 'shaddow', correct: 'shadow (or shade)', answer: 'shaddow → shadow (or shade)', zh: '提示：樹蔭／陰影' },
+                        { id: 13, wrong: 'keep', correct: 'kept (past tense)', answer: 'keep → kept (past tense grammar fix)', zh: '提示：保持（過去式）' },
+                        { id: 14, wrong: 'souviners', correct: 'souvenirs', answer: 'souviners → souvenirs', zh: '提示：紀念品' },
+                        { id: 15, wrong: 'unforgetable', correct: 'unforgettable', answer: 'unforgetable → unforgettable', zh: '提示：難忘的' },
+                        { id: 16, wrong: 'becaus', correct: 'because', answer: 'becaus → because', zh: '提示：因為' }
                     ]
                 },
                 3: {
                     id: 3,
                     categoryId: 'grammar',
                     categoryName: 'Word Choice & Grammar',
+                    categoryNameZh: '用字與文法',
                     title: 'Activity 3: Commonly Confused Words',
+                    titleZh: '活動三：常見易混淆字',
                     shortTitle: 'Commonly Confused Words',
+                    shortTitleZh: '常見易混淆字',
                     instructions: 'Click the correct word to complete the sentence.',
+                    instructionsZh: '點擊正確的單字來完成句子。',
                     type: 'confused-words',
+                    bannerGrad: 'from-sky-500 via-blue-600 to-indigo-600',
                     items: [
-                        { id: 1, before: 'Is this', after: 'pencil?', choices: ['your', "you're"], answer: 'your' },
-                        { id: 2, before: '', after: 'going to join the school basketball team.', choices: ['Your', "You're"], answer: "You're" },
-                        { id: 3, before: 'My friends are waiting for me over', after: '.', choices: ['there', 'their', "they're"], answer: 'there' },
-                        { id: 4, before: 'The students forgot', after: 'books at home.', choices: ['there', 'their', "they're"], answer: 'their' },
-                        { id: 5, before: '', after: 'going to watch a movie tonight.', choices: ['There', 'Their', "They're"], answer: "They're" },
-                        { id: 6, before: 'I want', after: 'buy a new pair of shoes.', choices: ['to', 'too', 'two'], answer: 'to' },
-                        { id: 7, before: 'My brother is', after: 'years older than me.', choices: ['to', 'too', 'two'], answer: 'two' },
-                        { id: 8, before: 'This bag is', after: 'heavy for me to carry.', choices: ['to', 'too', 'two'], answer: 'too' },
-                        { id: 9, before: '', after: 'is your English classroom?', choices: ['Where', 'Wear'], answer: 'Where' },
-                        { id: 10, before: 'I like to', after: 'comfortable clothes at home.', choices: ['where', 'wear'], answer: 'wear' },
-                        { id: 11, before: 'Can you', after: 'the music from the next room?', choices: ['here', 'hear'], answer: 'hear' },
-                        { id: 12, before: 'Please come', after: 'and sit beside me.', choices: ['here', 'hear'], answer: 'here' },
-                        { id: 13, before: '', after: 'raining outside.', choices: ['Its', "It's"], answer: "It's" },
-                        { id: 14, before: 'The dog is wagging', after: 'tail.', choices: ['its', "it's"], answer: 'its' },
-                        { id: 15, before: 'I finished my homework, and', after: 'I watched television.', choices: ['than', 'then'], answer: 'then' },
-                        { id: 16, before: 'My sister is taller', after: 'I am.', choices: ['than', 'then'], answer: 'than' },
-                        { id: 17, before: "I don't", after: 'the answer to this question.', choices: ['no', 'know'], answer: 'know' },
-                        { id: 18, before: 'There is', after: 'milk left in the refrigerator.', choices: ['no', 'know'], answer: 'no' },
-                        { id: 19, before: 'I want to', after: 'a new notebook after school.', choices: ['by', 'buy'], answer: 'buy' },
-                        { id: 20, before: 'We walked', after: 'the school library on our way home.', choices: ['by', 'buy'], answer: 'by' }
+                        { id: 1, before: 'Is this', after: 'pencil?', choices: ['your', "you're"], answer: 'your', zh: '這是你的鉛筆嗎？' },
+                        { id: 2, before: '', after: 'going to join the school basketball team.', choices: ['Your', "You're"], answer: "You're", zh: '你將要加入學校的籃球隊。' },
+                        { id: 3, before: 'My friends are waiting for me over', after: '.', choices: ['there', 'their', "they're"], answer: 'there', zh: '我的朋友們在那裡等我。' },
+                        { id: 4, before: 'The students forgot', after: 'books at home.', choices: ['there', 'their', "they're"], answer: 'their', zh: '學生們把他們的書忘在家裡了。' },
+                        { id: 5, before: '', after: 'going to watch a movie tonight.', choices: ['There', 'Their', "They're"], answer: "They're", zh: '他們今晚要去看電影。' },
+                        { id: 6, before: 'I want', after: 'buy a new pair of shoes.', choices: ['to', 'too', 'two'], answer: 'to', zh: '我想買一雙新鞋。' },
+                        { id: 7, before: 'My brother is', after: 'years older than me.', choices: ['to', 'too', 'two'], answer: 'two', zh: '我哥哥比我大兩歲。' },
+                        { id: 8, before: 'This bag is', after: 'heavy for me to carry.', choices: ['to', 'too', 'two'], answer: 'too', zh: '這個袋子太重了，我提不動。' },
+                        { id: 9, before: '', after: 'is your English classroom?', choices: ['Where', 'Wear'], answer: 'Where', zh: '你的英文教室在哪裡？' },
+                        { id: 10, before: 'I like to', after: 'comfortable clothes at home.', choices: ['where', 'wear'], answer: 'wear', zh: '我喜歡在家裡穿舒適的衣服。' },
+                        { id: 11, before: 'Can you', after: 'the music from the next room?', choices: ['here', 'hear'], answer: 'hear', zh: '你聽得到隔壁房間傳來的音樂嗎？' },
+                        { id: 12, before: 'Please come', after: 'and sit beside me.', choices: ['here', 'hear'], answer: 'here', zh: '請到這裡來，坐在我旁邊。' },
+                        { id: 13, before: '', after: 'raining outside.', choices: ['Its', "It's"], answer: "It's", zh: '外面正在下雨。' },
+                        { id: 14, before: 'The dog is wagging', after: 'tail.', choices: ['its', "it's"], answer: 'its', zh: '那隻狗正在搖牠的尾巴。' },
+                        { id: 15, before: 'I finished my homework, and', after: 'I watched television.', choices: ['than', 'then'], answer: 'then', zh: '我寫完功課，然後就看電視。' },
+                        { id: 16, before: 'My sister is taller', after: 'I am.', choices: ['than', 'then'], answer: 'than', zh: '我姊姊比我高。' },
+                        { id: 17, before: "I don't", after: 'the answer to this question.', choices: ['no', 'know'], answer: 'know', zh: '我不知道這個問題的答案。' },
+                        { id: 18, before: 'There is', after: 'milk left in the refrigerator.', choices: ['no', 'know'], answer: 'no', zh: '冰箱裡沒有剩牛奶了。' },
+                        { id: 19, before: 'I want to', after: 'a new notebook after school.', choices: ['by', 'buy'], answer: 'buy', zh: '我放學後想買一本新筆記本。' },
+                        { id: 20, before: 'We walked', after: 'the school library on our way home.', choices: ['by', 'buy'], answer: 'by', zh: '我們回家的路上經過了學校圖書館。' }
                     ]
                 },
                 4: {
                     id: 4,
                     categoryId: 'grammar',
                     categoryName: 'Word Choice & Grammar',
+                    categoryNameZh: '用字與文法',
                     title: 'Activity 4: Word Form Transformation',
+                    titleZh: '活動四：詞性變化練習',
                     shortTitle: 'Word Form Transformation',
+                    shortTitleZh: '詞性變化練習',
                     instructions: 'Complete each sentence using the correct form of the word in parentheses.',
+                    instructionsZh: '請使用括號內單字的正確詞性來完成句子。',
                     type: 'word-form',
+                    bannerGrad: 'from-sky-500 via-blue-600 to-indigo-600',
                     items: [
-                        { id: 1, before: 'My mother always reminds me to be', after: 'when crossing the street.', root: 'CARE', answer: 'careful' },
-                        { id: 2, before: 'Eating vegetables and exercising regularly help us stay', after: '.', root: 'HEALTH', answer: 'healthy' },
-                        { id: 3, before: 'The garden looks', after: 'during spring.', root: 'BEAUTY', answer: 'beautiful' },
-                        { id: 4, before: 'Swimming in deep water without an adult can be', after: '.', root: 'DANGER', answer: 'dangerous' },
-                        { id: 5, before: 'Thank you for being so', after: 'when I needed help.', root: 'HELP', answer: 'helpful' },
-                        { id: 6, before: 'This dictionary is very', after: 'for learning new words.', root: 'USE', answer: 'useful' },
-                        { id: 7, before: 'The classroom became', after: 'when everyone started talking.', root: 'NOISE', answer: 'noisy' },
-                        { id: 8, before: 'It is a', after: "day, so let's go outside.", root: 'SUN', answer: 'sunny' },
-                        { id: 9, before: 'The sky became', after: 'before it started raining.', root: 'CLOUD', answer: 'cloudy' },
-                        { id: 10, before: 'Bring an umbrella because it will be', after: 'this afternoon.', root: 'RAIN', answer: 'rainy' },
-                        { id: 11, before: 'Please walk', after: 'in the hallway.', root: 'SLOW', answer: 'slowly' },
-                        { id: 12, before: 'The students finished the activity', after: '.', root: 'QUICK', answer: 'quickly' },
-                        { id: 13, before: 'She smiled', after: 'when she received her birthday present.', root: 'HAPPY', answer: 'happily' },
-                        { id: 14, before: 'My brother was', after: 'in the school singing competition.', root: 'SUCCESS', answer: 'successful' },
-                        { id: 15, before: 'Our new classmate is very', after: 'and easy to talk to.', root: 'FRIEND', answer: 'friendly' },
-                        { id: 16, before: 'The teacher spoke', after: 'to the students.', root: 'KIND', answer: 'kindly' },
-                        { id: 17, before: 'My sister is taking', after: 'lessons after school.', root: 'MUSIC', answer: 'music (or musical)' },
-                        { id: 18, before: 'The school trip was very', after: '. Everyone had a great time.', root: 'ENJOY', answer: 'enjoyable' },
-                        { id: 19, before: 'We are', after: 'that our team will win the competition.', root: 'HOPE', answer: 'hopeful' },
-                        { id: 20, before: 'He answered the question', after: 'because he did not read it carefully.', root: 'CARE', answer: 'carelessly' }
+                        { id: 1, before: 'My mother always reminds me to be', after: 'when crossing the street.', root: 'CARE', answer: 'careful', zh: '媽媽總是提醒我過馬路時要「小心」。(CARE 關心／小心)' },
+                        { id: 2, before: 'Eating vegetables and exercising regularly help us stay', after: '.', root: 'HEALTH', answer: 'healthy', zh: '吃蔬菜和規律運動有助於我們保持「健康」。(HEALTH 健康)' },
+                        { id: 3, before: 'The garden looks', after: 'during spring.', root: 'BEAUTY', answer: 'beautiful', zh: '春天時花園看起來很「美麗」。(BEAUTY 美麗)' },
+                        { id: 4, before: 'Swimming in deep water without an adult can be', after: '.', root: 'DANGER', answer: 'dangerous', zh: '沒有大人陪同在深水區游泳可能會很「危險」。(DANGER 危險)' },
+                        { id: 5, before: 'Thank you for being so', after: 'when I needed help.', root: 'HELP', answer: 'helpful', zh: '謝謝你在我需要幫忙時這麼「樂於助人」。(HELP 幫忙)' },
+                        { id: 6, before: 'This dictionary is very', after: 'for learning new words.', root: 'USE', answer: 'useful', zh: '這本字典對學習新單字非常「有用」。(USE 使用)' },
+                        { id: 7, before: 'The classroom became', after: 'when everyone started talking.', root: 'NOISE', answer: 'noisy', zh: '當大家開始講話時，教室變得好「吵鬧」。(NOISE 噪音)' },
+                        { id: 8, before: 'It is a', after: "day, so let's go outside.", root: 'SUN', answer: 'sunny', zh: '今天是「晴朗的」一天，我們出去走走吧。(SUN 太陽)' },
+                        { id: 9, before: 'The sky became', after: 'before it started raining.', root: 'CLOUD', answer: 'cloudy', zh: '開始下雨前，天空變得「多雲／陰陰的」。(CLOUD 雲)' },
+                        { id: 10, before: 'Bring an umbrella because it will be', after: 'this afternoon.', root: 'RAIN', answer: 'rainy', zh: '帶把傘吧，因為今天下午會「下雨」。(RAIN 雨)' },
+                        { id: 11, before: 'Please walk', after: 'in the hallway.', root: 'SLOW', answer: 'slowly', zh: '在走廊上請「慢慢地」走。(SLOW 慢的)' },
+                        { id: 12, before: 'The students finished the activity', after: '.', root: 'QUICK', answer: 'quickly', zh: '學生們「迅速地」完成了這項活動。(QUICK 快的)' },
+                        { id: 13, before: 'She smiled', after: 'when she received her birthday present.', root: 'HAPPY', answer: 'happily', zh: '她收到生日禮物時「開心地」笑了。(HAPPY 開心的)' },
+                        { id: 14, before: 'My brother was', after: 'in the school singing competition.', root: 'SUCCESS', answer: 'successful', zh: '我哥哥在學校歌唱比賽中非常「成功」。(SUCCESS 成功)' },
+                        { id: 15, before: 'Our new classmate is very', after: 'and easy to talk to.', root: 'FRIEND', answer: 'friendly', zh: '我們的新同學非常「友善」而且很好相處。(FRIEND 朋友)' },
+                        { id: 16, before: 'The teacher spoke', after: 'to the students.', root: 'KIND', answer: 'kindly', zh: '老師「親切地」對學生們說話。(KIND 親切的)' },
+                        { id: 17, before: 'My sister is taking', after: 'lessons after school.', root: 'MUSIC', answer: 'music (or musical)', zh: '我妹妹放學後在上「音樂」課。(MUSIC 音樂)' },
+                        { id: 18, before: 'The school trip was very', after: '. Everyone had a great time.', root: 'ENJOY', answer: 'enjoyable', zh: '校外教學非常「令人愉快」，大家都玩得很開心。(ENJOY 享受)' },
+                        { id: 19, before: 'We are', after: 'that our team will win the competition.', root: 'HOPE', answer: 'hopeful', zh: '我們「充滿希望」我們的隊伍會贏得比賽。(HOPE 希望)' },
+                        { id: 20, before: 'He answered the question', after: 'because he did not read it carefully.', root: 'CARE', answer: 'carelessly', zh: '他因為沒有仔細看題目，所以「粗心地」回答了問題。(CARE 小心)' }
                     ]
                 },
                 5: {
                     id: 5,
                     categoryId: 'vocabulary',
                     categoryName: 'Vocabulary Building',
+                    categoryNameZh: '字彙擴充',
                     title: 'Activity 5: Synonym Replacement',
+                    titleZh: '活動五：同義詞替換',
                     shortTitle: 'Synonym Replacement',
+                    shortTitleZh: '同義詞替換',
                     instructions: 'Replace the highlighted word with a synonym and rewrite the entire sentence.',
+                    instructionsZh: '請用意義相近的同義詞替換標示出的單字，並改寫整個句子。',
                     type: 'synonym',
+                    bannerGrad: 'from-emerald-500 via-teal-500 to-cyan-600',
                     items: [
-                        { id: 1, sentence: 'I felt <mark class="bg-teal-100 text-teal-900 font-bold px-1.5 py-0.5 rounded-md">happy</mark> when I received a gift from my best friend.', answer: 'glad / joyful / delighted — "I felt glad when I received a gift from my best friend."' },
-                        { id: 2, sentence: 'The elephant is a <mark class="bg-teal-100 text-teal-900 font-bold px-1.5 py-0.5 rounded-md">big</mark> animal.', answer: 'large / huge / enormous — "The elephant is a large animal."' },
-                        { id: 3, sentence: 'This question is <mark class="bg-teal-100 text-teal-900 font-bold px-1.5 py-0.5 rounded-md">difficult</mark> to answer.', answer: 'hard / challenging / tough — "This question is hard to answer."' },
-                        { id: 4, sentence: 'My little sister is very <mark class="bg-teal-100 text-teal-900 font-bold px-1.5 py-0.5 rounded-md">smart</mark>.', answer: 'clever / intelligent / bright — "My little sister is very intelligent."' },
-                        { id: 5, sentence: 'The movie was <mark class="bg-teal-100 text-teal-900 font-bold px-1.5 py-0.5 rounded-md">funny</mark>, and everyone laughed.', answer: 'hilarious / amusing / humorous — "The movie was hilarious, and everyone laughed."' },
-                        { id: 6, sentence: 'The classroom was <mark class="bg-teal-100 text-teal-900 font-bold px-1.5 py-0.5 rounded-md">quiet</mark> during the examination.', answer: 'silent / peaceful / calm — "The classroom was silent during the examination."' },
-                        { id: 7, sentence: 'Please <mark class="bg-teal-100 text-teal-900 font-bold px-1.5 py-0.5 rounded-md">begin</mark> your activity now.', answer: 'start / commence — "Please start your activity now."' },
-                        { id: 8, sentence: 'The food at this restaurant is <mark class="bg-teal-100 text-teal-900 font-bold px-1.5 py-0.5 rounded-md">delicious</mark>.', answer: 'tasty / yummy / flavorful — "The food at this restaurant is tasty."' },
-                        { id: 9, sentence: 'My father was <mark class="bg-teal-100 text-teal-900 font-bold px-1.5 py-0.5 rounded-md">angry</mark> because I came home late.', answer: 'mad / furious / upset — "My father was upset because I came home late."' },
-                        { id: 10, sentence: 'The little puppy was <mark class="bg-teal-100 text-teal-900 font-bold px-1.5 py-0.5 rounded-md">afraid</mark> of the loud noise.', answer: 'scared / frightened / terrified — "The little puppy was scared of the loud noise."' },
-                        { id: 11, sentence: 'This exercise is very <mark class="bg-teal-100 text-teal-900 font-bold px-1.5 py-0.5 rounded-md">easy</mark>.', answer: 'simple / effortless — "This exercise is very simple."' },
-                        { id: 12, sentence: 'The mountain is very <mark class="bg-teal-100 text-teal-900 font-bold px-1.5 py-0.5 rounded-md">high</mark>.', answer: 'tall / lofty / towering — "The mountain is very tall."' },
-                        { id: 13, sentence: 'She looked <mark class="bg-teal-100 text-teal-900 font-bold px-1.5 py-0.5 rounded-md">beautiful</mark> in her new dress.', answer: 'pretty / lovely / gorgeous — "She looked lovely in her new dress."' },
-                        { id: 14, sentence: 'Please <mark class="bg-teal-100 text-teal-900 font-bold px-1.5 py-0.5 rounded-md">finish</mark> your homework before dinner.', answer: 'complete / end — "Please complete your homework before dinner."' },
-                        { id: 15, sentence: 'The train moves very <mark class="bg-teal-100 text-teal-900 font-bold px-1.5 py-0.5 rounded-md">fast</mark>.', answer: 'quickly / rapidly / swiftly — "The train moves very quickly."' },
-                        { id: 16, sentence: 'My grandfather is an <mark class="bg-teal-100 text-teal-900 font-bold px-1.5 py-0.5 rounded-md">old</mark> man.', answer: 'elderly / aged — "My grandfather is an elderly man."' },
-                        { id: 17, sentence: 'This is an <mark class="bg-teal-100 text-teal-900 font-bold px-1.5 py-0.5 rounded-md">important</mark> school announcement.', answer: 'essential / crucial / significant — "This is an essential school announcement."' },
-                        { id: 18, sentence: 'The little boy was <mark class="bg-teal-100 text-teal-900 font-bold px-1.5 py-0.5 rounded-md">sad</mark> because he lost his toy.', answer: 'unhappy / upset / gloomy — "The little boy was unhappy because he lost his toy."' },
-                        { id: 19, sentence: 'The street is very <mark class="bg-teal-100 text-teal-900 font-bold px-1.5 py-0.5 rounded-md">crowded</mark> during rush hour.', answer: 'busy / packed / full — "The street is very busy during rush hour."' },
-                        { id: 20, sentence: 'Please <mark class="bg-teal-100 text-teal-900 font-bold px-1.5 py-0.5 rounded-md">choose</mark> your favorite color.', answer: 'select / pick — "Please select your favorite color."' }
+                        { id: 1, sentence: 'I felt <mark class="bg-teal-100 text-teal-900 font-bold px-1.5 py-0.5 rounded-md">happy</mark> when I received a gift from my best friend.', answer: 'glad / joyful / delighted — "I felt glad when I received a gift from my best friend."', zh: '當我收到摯友送的禮物時，我感到很「開心」。' },
+                        { id: 2, sentence: 'The elephant is a <mark class="bg-teal-100 text-teal-900 font-bold px-1.5 py-0.5 rounded-md">big</mark> animal.', answer: 'large / huge / enormous — "The elephant is a large animal."', zh: '大象是一種「龐大的」動物。' },
+                        { id: 3, sentence: 'This question is <mark class="bg-teal-100 text-teal-900 font-bold px-1.5 py-0.5 rounded-md">difficult</mark> to answer.', answer: 'hard / challenging / tough — "This question is hard to answer."', zh: '這個問題很「困難」，不好回答。' },
+                        { id: 4, sentence: 'My little sister is very <mark class="bg-teal-100 text-teal-900 font-bold px-1.5 py-0.5 rounded-md">smart</mark>.', answer: 'clever / intelligent / bright — "My little sister is very intelligent."', zh: '我的小妹妹非常「聰明」。' },
+                        { id: 5, sentence: 'The movie was <mark class="bg-teal-100 text-teal-900 font-bold px-1.5 py-0.5 rounded-md">funny</mark>, and everyone laughed.', answer: 'hilarious / amusing / humorous — "The movie was hilarious, and everyone laughed."', zh: '這部電影很「好笑」，大家都笑了。' },
+                        { id: 6, sentence: 'The classroom was <mark class="bg-teal-100 text-teal-900 font-bold px-1.5 py-0.5 rounded-md">quiet</mark> during the examination.', answer: 'silent / peaceful / calm — "The classroom was silent during the examination."', zh: '考試期間教室非常「安靜」。' },
+                        { id: 7, sentence: 'Please <mark class="bg-teal-100 text-teal-900 font-bold px-1.5 py-0.5 rounded-md">begin</mark> your activity now.', answer: 'start / commence — "Please start your activity now."', zh: '請現在「開始」你的活動。' },
+                        { id: 8, sentence: 'The food at this restaurant is <mark class="bg-teal-100 text-teal-900 font-bold px-1.5 py-0.5 rounded-md">delicious</mark>.', answer: 'tasty / yummy / flavorful — "The food at this restaurant is tasty."', zh: '這家餐廳的食物很「美味」。' },
+                        { id: 9, sentence: 'My father was <mark class="bg-teal-100 text-teal-900 font-bold px-1.5 py-0.5 rounded-md">angry</mark> because I came home late.', answer: 'mad / furious / upset — "My father was upset because I came home late."', zh: '爸爸很「生氣」，因為我太晚回家了。' },
+                        { id: 10, sentence: 'The little puppy was <mark class="bg-teal-100 text-teal-900 font-bold px-1.5 py-0.5 rounded-md">afraid</mark> of the loud noise.', answer: 'scared / frightened / terrified — "The little puppy was scared of the loud noise."', zh: '這隻小狗很「害怕」那個巨大的聲響。' },
+                        { id: 11, sentence: 'This exercise is very <mark class="bg-teal-100 text-teal-900 font-bold px-1.5 py-0.5 rounded-md">easy</mark>.', answer: 'simple / effortless — "This exercise is very simple."', zh: '這個練習非常「簡單」。' },
+                        { id: 12, sentence: 'The mountain is very <mark class="bg-teal-100 text-teal-900 font-bold px-1.5 py-0.5 rounded-md">high</mark>.', answer: 'tall / lofty / towering — "The mountain is very tall."', zh: '這座山非常「高」。' },
+                        { id: 13, sentence: 'She looked <mark class="bg-teal-100 text-teal-900 font-bold px-1.5 py-0.5 rounded-md">beautiful</mark> in her new dress.', answer: 'pretty / lovely / gorgeous — "She looked lovely in her new dress."', zh: '她穿上新洋裝看起來很「漂亮」。' },
+                        { id: 14, sentence: 'Please <mark class="bg-teal-100 text-teal-900 font-bold px-1.5 py-0.5 rounded-md">finish</mark> your homework before dinner.', answer: 'complete / end — "Please complete your homework before dinner."', zh: '請在晚餐前「完成」你的作業。' },
+                        { id: 15, sentence: 'The train moves very <mark class="bg-teal-100 text-teal-900 font-bold px-1.5 py-0.5 rounded-md">fast</mark>.', answer: 'quickly / rapidly / swiftly — "The train moves very quickly."', zh: '火車行駛得非常「快」。' },
+                        { id: 16, sentence: 'My grandfather is an <mark class="bg-teal-100 text-teal-900 font-bold px-1.5 py-0.5 rounded-md">old</mark> man.', answer: 'elderly / aged — "My grandfather is an elderly man."', zh: '我爺爺是一位「年長的」老人。' },
+                        { id: 17, sentence: 'This is an <mark class="bg-teal-100 text-teal-900 font-bold px-1.5 py-0.5 rounded-md">important</mark> school announcement.', answer: 'essential / crucial / significant — "This is an essential school announcement."', zh: '這是一則「重要的」學校公告。' },
+                        { id: 18, sentence: 'The little boy was <mark class="bg-teal-100 text-teal-900 font-bold px-1.5 py-0.5 rounded-md">sad</mark> because he lost his toy.', answer: 'unhappy / upset / gloomy — "The little boy was unhappy because he lost his toy."', zh: '這個小男孩很「難過」，因為他弄丟了玩具。' },
+                        { id: 19, sentence: 'The street is very <mark class="bg-teal-100 text-teal-900 font-bold px-1.5 py-0.5 rounded-md">crowded</mark> during rush hour.', answer: 'busy / packed / full — "The street is very busy during rush hour."', zh: '尖峰時段這條街非常「擁擠」。' },
+                        { id: 20, sentence: 'Please <mark class="bg-teal-100 text-teal-900 font-bold px-1.5 py-0.5 rounded-md">choose</mark> your favorite color.', answer: 'select / pick — "Please select your favorite color."', zh: '請「選擇」你最喜歡的顏色。' }
                     ]
                 },
                 6: {
                     id: 6,
                     categoryId: 'vocabulary',
                     categoryName: 'Vocabulary Building',
+                    categoryNameZh: '字彙擴充',
                     title: 'Activity 6: Antonym Challenge',
+                    titleZh: '活動六：反義詞挑戰',
                     shortTitle: 'Antonym Challenge',
+                    shortTitleZh: '反義詞挑戰',
                     instructions: 'Write the opposite (antonym) of each word.',
+                    instructionsZh: '請寫出每個單字的反義詞（相反詞）。',
                     type: 'antonym',
+                    bannerGrad: 'from-emerald-500 via-teal-500 to-cyan-600',
                     items: [
-                        { id: 1, word: 'Expensive', answer: 'Cheap / Inexpensive' },
-                        { id: 2, word: 'Cheap', answer: 'Expensive / Costly' },
-                        { id: 3, word: 'Noisy', answer: 'Quiet / Silent' },
-                        { id: 4, word: 'Quiet', answer: 'Noisy / Loud' },
-                        { id: 5, word: 'Crowded', answer: 'Empty / Uncrowded' },
-                        { id: 6, word: 'Empty', answer: 'Full / Crowded' },
-                        { id: 7, word: 'Dangerous', answer: 'Safe' },
-                        { id: 8, word: 'Safe', answer: 'Dangerous / Unsafe' },
-                        { id: 9, word: 'Strong', answer: 'Weak' },
-                        { id: 10, word: 'Weak', answer: 'Strong' },
-                        { id: 11, word: 'Modern', answer: 'Ancient / Old-fashioned' },
-                        { id: 12, word: 'Ancient', answer: 'Modern / New' },
-                        { id: 13, word: 'Difficult', answer: 'Easy / Simple' },
-                        { id: 14, word: 'Easy', answer: 'Difficult / Hard' },
-                        { id: 15, word: 'Healthy', answer: 'Sick / Unhealthy' },
-                        { id: 16, word: 'Sick', answer: 'Healthy / Well' },
-                        { id: 17, word: 'Arrive', answer: 'Leave / Depart' },
-                        { id: 18, word: 'Leave', answer: 'Arrive / Stay' },
-                        { id: 19, word: 'Remember', answer: 'Forget' },
-                        { id: 20, word: 'Forget', answer: 'Remember' }
+                        { id: 1, word: 'Expensive', answer: 'Cheap / Inexpensive', zh: '昂貴的（反義：便宜的）' },
+                        { id: 2, word: 'Cheap', answer: 'Expensive / Costly', zh: '便宜的（反義：昂貴的）' },
+                        { id: 3, word: 'Noisy', answer: 'Quiet / Silent', zh: '吵鬧的（反義：安靜的）' },
+                        { id: 4, word: 'Quiet', answer: 'Noisy / Loud', zh: '安靜的（反義：吵鬧的）' },
+                        { id: 5, word: 'Crowded', answer: 'Empty / Uncrowded', zh: '擁擠的（反義：空曠的）' },
+                        { id: 6, word: 'Empty', answer: 'Full / Crowded', zh: '空的（反義：滿的／擁擠的）' },
+                        { id: 7, word: 'Dangerous', answer: 'Safe', zh: '危險的（反義：安全的）' },
+                        { id: 8, word: 'Safe', answer: 'Dangerous / Unsafe', zh: '安全的（反義：危險的）' },
+                        { id: 9, word: 'Strong', answer: 'Weak', zh: '強壯的（反義：虛弱的）' },
+                        { id: 10, word: 'Weak', answer: 'Strong', zh: '虛弱的（反義：強壯的）' },
+                        { id: 11, word: 'Modern', answer: 'Ancient / Old-fashioned', zh: '現代的（反義：古老的）' },
+                        { id: 12, word: 'Ancient', answer: 'Modern / New', zh: '古老的（反義：現代的）' },
+                        { id: 13, word: 'Difficult', answer: 'Easy / Simple', zh: '困難的（反義：簡單的）' },
+                        { id: 14, word: 'Easy', answer: 'Difficult / Hard', zh: '簡單的（反義：困難的）' },
+                        { id: 15, word: 'Healthy', answer: 'Sick / Unhealthy', zh: '健康的（反義：生病的）' },
+                        { id: 16, word: 'Sick', answer: 'Healthy / Well', zh: '生病的（反義：健康的）' },
+                        { id: 17, word: 'Arrive', answer: 'Leave / Depart', zh: '到達（反義：離開）' },
+                        { id: 18, word: 'Leave', answer: 'Arrive / Stay', zh: '離開（反義：到達／停留）' },
+                        { id: 19, word: 'Remember', answer: 'Forget', zh: '記得（反義：忘記）' },
+                        { id: 20, word: 'Forget', answer: 'Remember', zh: '忘記（反義：記得）' }
                     ]
                 },
                 7: {
                     id: 7,
                     categoryId: 'vocabulary',
                     categoryName: 'Vocabulary Building',
+                    categoryNameZh: '字彙擴充',
                     title: 'Activity 7: Context Clues',
+                    titleZh: '活動七：從上下文猜詞義',
                     shortTitle: 'Context Clues',
+                    shortTitleZh: '從上下文猜詞義',
                     instructions: 'Use the clues in the sentence to explain the meaning of the highlighted word in your own words.',
+                    instructionsZh: '請根據句子的線索，用自己的話解釋標示單字的意思。',
                     type: 'single-text',
                     placeholder: 'Write the meaning in your own words...',
+                    bannerGrad: 'from-emerald-500 via-teal-500 to-cyan-600',
                     items: [
-                        { id: 1, sentence: 'Kevin was <mark class="bg-blue-100 text-blue-900 font-bold px-1.5 py-0.5 rounded-md">exhausted</mark> after running for two hours. He wanted to sit down and sleep.', answer: 'Very tired; having no energy left.' },
-                        { id: 2, sentence: 'The restaurant was <mark class="bg-blue-100 text-blue-900 font-bold px-1.5 py-0.5 rounded-md">crowded</mark> because many people were waiting for a table.', answer: 'Full of people; very busy.' },
-                        { id: 3, sentence: 'Anna was <mark class="bg-blue-100 text-blue-900 font-bold px-1.5 py-0.5 rounded-md">generous</mark>. She shared her lunch with her classmates even though she had very little food.', answer: 'Willing to give and share freely with others.' },
-                        { id: 4, sentence: 'The classroom was <mark class="bg-blue-100 text-blue-900 font-bold px-1.5 py-0.5 rounded-md">silent</mark>. Nobody was talking or making noise.', answer: 'Completely quiet; without any sound.' },
-                        { id: 5, sentence: 'The soup was <mark class="bg-blue-100 text-blue-900 font-bold px-1.5 py-0.5 rounded-md">delicious</mark>. Everyone enjoyed eating it and asked for another bowl.', answer: 'Very tasty; pleasant to eat.' },
-                        { id: 6, sentence: 'The dinosaur was <mark class="bg-blue-100 text-blue-900 font-bold px-1.5 py-0.5 rounded-md">enormous</mark>. It was much bigger than the other animals.', answer: 'Extremely large or huge.' },
-                        { id: 7, sentence: 'Jenny felt <mark class="bg-blue-100 text-blue-900 font-bold px-1.5 py-0.5 rounded-md">nervous</mark> before her speech because she was afraid of making mistakes in front of everyone.', answer: 'Worried, anxious, or slightly afraid.' },
-                        { id: 8, sentence: 'The building was <mark class="bg-blue-100 text-blue-900 font-bold px-1.5 py-0.5 rounded-md">ancient</mark>. It was built hundreds of years ago.', answer: 'Very old; from a long time ago.' },
-                        { id: 9, sentence: 'Be careful! The floor is <mark class="bg-blue-100 text-blue-900 font-bold px-1.5 py-0.5 rounded-md">slippery</mark> because someone spilled water on it.', answer: 'Smooth and wet, making it easy to slide or fall.' },
-                        { id: 10, sentence: 'The fire alarm rang, and the students left the classroom <mark class="bg-blue-100 text-blue-900 font-bold px-1.5 py-0.5 rounded-md">immediately</mark>.', answer: 'Right away; at once without waiting.' },
-                        { id: 11, sentence: 'The boy was <mark class="bg-blue-100 text-blue-900 font-bold px-1.5 py-0.5 rounded-md">polite</mark>. He always said "please" and "thank you" to other people.', answer: 'Showing good manners and respect to others.' },
-                        { id: 12, sentence: 'Pandas are <mark class="bg-blue-100 text-blue-900 font-bold px-1.5 py-0.5 rounded-md">rare</mark> animals. You cannot easily find them in the wild.', answer: 'Not common; very hard to find.' },
-                        { id: 13, sentence: 'Our family went on a long <mark class="bg-blue-100 text-blue-900 font-bold px-1.5 py-0.5 rounded-md">journey</mark> from Taiwan to another country.', answer: 'A trip or act of traveling from one place to another.' },
-                        { id: 14, sentence: 'The baby was <mark class="bg-blue-100 text-blue-900 font-bold px-1.5 py-0.5 rounded-md">curious</mark>. She wanted to touch and explore everything around her.', answer: 'Eager to learn, know, or explore new things.' },
-                        { id: 15, sentence: 'The road was <mark class="bg-blue-100 text-blue-900 font-bold px-1.5 py-0.5 rounded-md">narrow</mark>, so only one car could pass through at a time.', answer: 'Not wide; having little space from side to side.' },
-                        { id: 16, sentence: 'David was <mark class="bg-blue-100 text-blue-900 font-bold px-1.5 py-0.5 rounded-md">proud</mark> of his drawing because he worked hard to finish it.', answer: 'Feeling pleased and satisfied about an achievement.' },
-                        { id: 17, sentence: 'The instructions were <mark class="bg-blue-100 text-blue-900 font-bold px-1.5 py-0.5 rounded-md">simple</mark>. Everyone could understand them easily.', answer: 'Easy to understand or do; not complicated.' },
-                        { id: 18, sentence: 'The restaurant was <mark class="bg-blue-100 text-blue-900 font-bold px-1.5 py-0.5 rounded-md">famous</mark>. Many people knew about it and traveled there to eat.', answer: 'Well-known by many people.' },
-                        { id: 19, sentence: 'The little girl was <mark class="bg-blue-100 text-blue-900 font-bold px-1.5 py-0.5 rounded-md">frightened</mark> when she heard a strange noise outside her bedroom.', answer: 'Scared or afraid.' },
-                        { id: 20, sentence: 'The teacher gave us a <mark class="bg-blue-100 text-blue-900 font-bold px-1.5 py-0.5 rounded-md">reward</mark> because our group won the competition.', answer: 'A prize or something given in return for good work or winning.' }
+                        { id: 1, sentence: 'Kevin was <mark class="bg-teal-100 text-teal-900 font-bold px-1.5 py-0.5 rounded-md">exhausted</mark> after running for two hours. He wanted to sit down and sleep.', answer: 'Very tired; having no energy left.', answerZh: '筋疲力盡的；非常累的', zh: '凱文跑了兩個小時後精疲力竭。他想坐下來睡覺。' },
+                        { id: 2, sentence: 'The restaurant was <mark class="bg-teal-100 text-teal-900 font-bold px-1.5 py-0.5 rounded-md">crowded</mark> because many people were waiting for a table.', answer: 'Full of people; very busy.', answerZh: '擁擠的；人滿為患的', zh: '這家餐廳非常擁擠，因為有很多人在排隊等位子。' },
+                        { id: 3, sentence: 'Anna was <mark class="bg-teal-100 text-teal-900 font-bold px-1.5 py-0.5 rounded-md">generous</mark>. She shared her lunch with her classmates even though she had very little food.', answer: 'Willing to give and share freely with others.', answerZh: '慷慨的；樂於分享的', zh: '安娜非常慷慨。即使她的食物很少，她還是跟同學分享午餐。' },
+                        { id: 4, sentence: 'The classroom was <mark class="bg-teal-100 text-teal-900 font-bold px-1.5 py-0.5 rounded-md">silent</mark>. Nobody was talking or making noise.', answer: 'Completely quiet; without any sound.', answerZh: '完全安靜的；鴉雀無聲的', zh: '教室裡一片寂靜，沒有人在說話或發出聲音。' },
+                        { id: 5, sentence: 'The soup was <mark class="bg-teal-100 text-teal-900 font-bold px-1.5 py-0.5 rounded-md">delicious</mark>. Everyone enjoyed eating it and asked for another bowl.', answer: 'Very tasty; pleasant to eat.', answerZh: '美味的；很好吃的', zh: '這碗湯非常美味，大家都喝得很開心，還想再來一碗。' },
+                        { id: 6, sentence: 'The dinosaur was <mark class="bg-teal-100 text-teal-900 font-bold px-1.5 py-0.5 rounded-md">enormous</mark>. It was much bigger than the other animals.', answer: 'Extremely large or huge.', answerZh: '巨大的；龐大的', zh: '這隻恐龍非常龐大，比其他動物大得多。' },
+                        { id: 7, sentence: 'Jenny felt <mark class="bg-teal-100 text-teal-900 font-bold px-1.5 py-0.5 rounded-md">nervous</mark> before her speech because she was afraid of making mistakes in front of everyone.', answer: 'Worried, anxious, or slightly afraid.', answerZh: '緊張的；焦慮的', zh: '珍妮在演講前感到很緊張，因為她怕在大家面前出錯。' },
+                        { id: 8, sentence: 'The building was <mark class="bg-teal-100 text-teal-900 font-bold px-1.5 py-0.5 rounded-md">ancient</mark>. It was built hundreds of years ago.', answer: 'Very old; from a long time ago.', answerZh: '古老的；古代的', zh: '這棟建築非常古老，是好幾百年前建造的。' },
+                        { id: 9, sentence: 'Be careful! The floor is <mark class="bg-teal-100 text-teal-900 font-bold px-1.5 py-0.5 rounded-md">slippery</mark> because someone spilled water on it.', answer: 'Smooth and wet, making it easy to slide or fall.', answerZh: '濕滑的；容易滑倒的', zh: '小心！地板很滑，因為有人把水打翻在上面。' },
+                        { id: 10, sentence: 'The fire alarm rang, and the students left the classroom <mark class="bg-teal-100 text-teal-900 font-bold px-1.5 py-0.5 rounded-md">immediately</mark>.', answer: 'Right away; at once without waiting.', answerZh: '立刻；馬上', zh: '火警警鈴響起，學生們立刻離開了教室。' },
+                        { id: 11, sentence: 'The boy was <mark class="bg-teal-100 text-teal-900 font-bold px-1.5 py-0.5 rounded-md">polite</mark>. He always said "please" and "thank you" to other people.', answer: 'Showing good manners and respect to others.', answerZh: '有禮貌的', zh: '這個男孩很有禮貌，他總是對別人說「請」和「謝謝」。' },
+                        { id: 12, sentence: 'Pandas are <mark class="bg-teal-100 text-teal-900 font-bold px-1.5 py-0.5 rounded-md">rare</mark> animals. You cannot easily find them in the wild.', answer: 'Not common; very hard to find.', answerZh: '稀有的；罕見的', zh: '熊貓是稀有的動物，在野外不容易找到牠們。' },
+                        { id: 13, sentence: 'Our family went on a long <mark class="bg-teal-100 text-teal-900 font-bold px-1.5 py-0.5 rounded-md">journey</mark> from Taiwan to another country.', answer: 'A trip or act of traveling from one place to another.', answerZh: '旅程；旅行', zh: '我們全家人從台灣展開了一趟前往另一個國家的長途旅程。' },
+                        { id: 14, sentence: 'The baby was <mark class="bg-teal-100 text-teal-900 font-bold px-1.5 py-0.5 rounded-md">curious</mark>. She wanted to touch and explore everything around her.', answer: 'Eager to learn, know, or explore new things.', answerZh: '好奇的', zh: '這個寶寶很好奇，她想觸摸並探索周圍的一切事物。' },
+                        { id: 15, sentence: 'The road was <mark class="bg-teal-100 text-teal-900 font-bold px-1.5 py-0.5 rounded-md">narrow</mark>, so only one car could pass through at a time.', answer: 'Not wide; having little space from side to side.', answerZh: '狹窄的', zh: '這條路很窄，所以一次只能讓一輛車通過。' },
+                        { id: 16, sentence: 'David was <mark class="bg-teal-100 text-teal-900 font-bold px-1.5 py-0.5 rounded-md">proud</mark> of his drawing because he worked hard to finish it.', answer: 'Feeling pleased and satisfied about an achievement.', answerZh: '驕傲的；自豪的', zh: '大衛對他的畫作感到很自豪，因為他非常努力才完成。' },
+                        { id: 17, sentence: 'The instructions were <mark class="bg-teal-100 text-teal-900 font-bold px-1.5 py-0.5 rounded-md">simple</mark>. Everyone could understand them easily.', answer: 'Easy to understand or do; not complicated.', answerZh: '簡單的；容易理解的', zh: '這些說明很簡單，每個人都能輕鬆理解。' },
+                        { id: 18, sentence: 'The restaurant was <mark class="bg-teal-100 text-teal-900 font-bold px-1.5 py-0.5 rounded-md">famous</mark>. Many people knew about it and traveled there to eat.', answer: 'Well-known by many people.', answerZh: '有名的；著名的', zh: '這家餐廳非常有名，許多人都知道它並專程去那裡用餐。' },
+                        { id: 19, sentence: 'The little girl was <mark class="bg-teal-100 text-teal-900 font-bold px-1.5 py-0.5 rounded-md">frightened</mark> when she heard a strange noise outside her bedroom.', answer: 'Scared or afraid.', answerZh: '受驚嚇的；害怕的', zh: '小女孩聽到臥室外傳來奇怪的聲音時感到非常害怕。' },
+                        { id: 20, sentence: 'The teacher gave us a <mark class="bg-teal-100 text-teal-900 font-bold px-1.5 py-0.5 rounded-md">reward</mark> because our group won the competition.', answer: 'A prize or something given in return for good work or winning.', answerZh: '獎勵；獎品', zh: '老師給了我們一份獎勵，因為我們這一組贏得了比賽。' }
                     ]
                 },
                 8: {
                     id: 8,
                     categoryId: 'expressions',
                     categoryName: 'Natural Expressions & Nuance',
+                    categoryNameZh: '道地搭配與一字多義',
                     title: 'Activity 8: Collocation Correction',
+                    titleZh: '活動八：常見搭配詞改錯',
                     shortTitle: 'Collocation Correction',
+                    shortTitleZh: '常見搭配詞改錯',
                     instructions: 'Find the unnatural word combination in the sentence and write the correct expression.',
+                    instructionsZh: '請找出句子中不自然的英文搭配詞，並寫出正確道地的說法。',
                     type: 'single-text',
                     placeholder: 'Write the corrected phrase or sentence...',
+                    bannerGrad: 'from-violet-600 via-purple-600 to-fuchsia-600',
                     items: [
-                        { id: 1, sentence: 'I need to make my homework before watching television.', answer: 'make my homework → do my homework' },
-                        { id: 2, sentence: 'I accidentally did a mistake in my English test.', answer: 'did a mistake → made a mistake' },
-                        { id: 3, sentence: 'There was strong rain yesterday, so we stayed at home.', answer: 'strong rain → heavy rain' },
-                        { id: 4, sentence: 'My mother will make a party for my birthday.', answer: 'make a party → have a party / throw a party' },
-                        { id: 5, sentence: 'Grandpa likes to say stories about his childhood.', answer: 'say stories → tell stories' },
-                        { id: 6, sentence: 'We need to do a decision before Friday.', answer: 'do a decision → make a decision' },
-                        { id: 7, sentence: 'I always make a shower before going to bed.', answer: 'make a shower → take a shower / have a shower' },
-                        { id: 8, sentence: 'There was big traffic near the train station.', answer: 'big traffic → heavy traffic' },
-                        { id: 9, sentence: 'My sister wanted to make a photo of the beautiful sunset.', answer: 'make a photo → take a photo' },
-                        { id: 10, sentence: 'Our team scored a goal and won the game with one goal.', answer: 'with one goal → by one goal' },
-                        { id: 11, sentence: 'You should do a promise to keep your room clean.', answer: 'do a promise → make a promise' },
-                        { id: 12, sentence: 'My friends and I like to make sports after school.', answer: 'make sports → play sports / do sports' },
-                        { id: 13, sentence: 'I need to do a phone call to my teacher.', answer: 'do a phone call → make a phone call' },
-                        { id: 14, sentence: 'Please give a look at this picture.', answer: 'give a look → take a look / have a look' },
-                        { id: 15, sentence: 'The heavy wind made it difficult to ride our bicycles.', answer: 'heavy wind → strong wind' },
-                        { id: 16, sentence: 'The students made a high noise during lunchtime.', answer: 'a high noise → a loud noise' },
-                        { id: 17, sentence: 'We had a lot of fun and got a fun during the school trip.', answer: 'got a fun → had fun' },
-                        { id: 18, sentence: 'The student wanted to do a question during the lesson.', answer: 'do a question → ask a question' },
-                        { id: 19, sentence: 'It is important to do a choice that makes you happy.', answer: 'do a choice → make a choice' },
-                        { id: 20, sentence: 'When I have a headache, I sometimes eat medicine.', answer: 'eat medicine → take medicine' }
+                        { id: 1, sentence: 'I need to make my homework before watching television.', answer: 'make my homework → do my homework', zh: '我在看電視前必須「寫作業」。（提示：作業不用 make）' },
+                        { id: 2, sentence: 'I accidentally did a mistake in my English test.', answer: 'did a mistake → made a mistake', zh: '我在英文考試中不小心「犯了錯」。' },
+                        { id: 3, sentence: 'There was strong rain yesterday, so we stayed at home.', answer: 'strong rain → heavy rain', zh: '昨天下了「大雨」，所以我們待在家裡。' },
+                        { id: 4, sentence: 'My mother will make a party for my birthday.', answer: 'make a party → have a party / throw a party', zh: '媽媽會幫我「舉辦生日派對」。' },
+                        { id: 5, sentence: 'Grandpa likes to say stories about his childhood.', answer: 'say stories → tell stories', zh: '爺爺喜歡「講」他童年的「故事」。' },
+                        { id: 6, sentence: 'We need to do a decision before Friday.', answer: 'do a decision → make a decision', zh: '我們需要在星期五前「做決定」。' },
+                        { id: 7, sentence: 'I always make a shower before going to bed.', answer: 'make a shower → take a shower / have a shower', zh: '我睡前總是會「淋浴洗澡」。' },
+                        { id: 8, sentence: 'There was big traffic near the train station.', answer: 'big traffic → heavy traffic', zh: '火車站附近「交通非常擁擠（塞車）」。' },
+                        { id: 9, sentence: 'My sister wanted to make a photo of the beautiful sunset.', answer: 'make a photo → take a photo', zh: '我姊姊想「拍一張」美麗夕陽的「照片」。' },
+                        { id: 10, sentence: 'Our team scored a goal and won the game with one goal.', answer: 'with one goal → by one goal', zh: '我們隊進了一球，以「一分之差」贏得比賽。' },
+                        { id: 11, sentence: 'You should do a promise to keep your room clean.', answer: 'do a promise → make a promise', zh: '你應該「許下承諾」保持房間整潔。' },
+                        { id: 12, sentence: 'My friends and I like to make sports after school.', answer: 'make sports → play sports / do sports', zh: '我和朋友喜歡放學後「做運動」。' },
+                        { id: 13, sentence: 'I need to do a phone call to my teacher.', answer: 'do a phone call → make a phone call', zh: '我需要「打一通電話」給老師。' },
+                        { id: 14, sentence: 'Please give a look at this picture.', answer: 'give a look → take a look / have a look', zh: '請「看一下」這張圖片。' },
+                        { id: 15, sentence: 'The heavy wind made it difficult to ride our bicycles.', answer: 'heavy wind → strong wind', zh: '「強風」讓我們很難騎腳踏車。' },
+                        { id: 16, sentence: 'The students made a high noise during lunchtime.', answer: 'a high noise → a loud noise', zh: '學生們在午餐時間發出「很大的噪音」。' },
+                        { id: 17, sentence: 'We had a lot of fun and got a fun during the school trip.', answer: 'got a fun → had fun', zh: '我們在校外教學時「玩得很開心」。' },
+                        { id: 18, sentence: 'The student wanted to do a question during the lesson.', answer: 'do a question → ask a question', zh: '這位學生在課堂上想「問一個問題」。' },
+                        { id: 19, sentence: 'It is important to do a choice that makes you happy.', answer: 'do a choice → make a choice', zh: '「做出」讓自己開心的「選擇」很重要。' },
+                        { id: 20, sentence: 'When I have a headache, I sometimes eat medicine.', answer: 'eat medicine → take medicine', zh: '當我頭痛時，我有時會「吃藥」。（提示：英文吃藥不用 eat）' }
                     ]
                 },
                 9: {
                     id: 9,
                     categoryId: 'grammar',
                     categoryName: 'Word Choice & Grammar',
+                    categoryNameZh: '用字與文法',
                     title: 'Activity 9: Choose the Most Appropriate Word',
+                    titleZh: '活動九：選出最適當的單字',
                     shortTitle: 'Most Appropriate Word',
+                    shortTitleZh: '選出最適當的單字',
                     instructions: 'Choose the best word to complete each sentence.',
+                    instructionsZh: '請選出最適合的單字來完成句子。',
                     type: 'mc-sentence',
+                    bannerGrad: 'from-sky-500 via-blue-600 to-indigo-600',
                     items: [
-                        { id: 1, q: 'Please __________ me your name.', options: ['A. say', 'B. tell', 'C. speak', 'D. talk'], answer: 'B. tell' },
-                        { id: 2, q: "Don't forget to __________ hello to your grandmother.", options: ['A. say', 'B. tell', 'C. speak', 'D. talk'], answer: 'A. say' },
-                        { id: 3, q: 'Please __________ your umbrella to school tomorrow.', options: ['A. take', 'B. bring', 'C. borrow', 'D. lend'], answer: 'B. bring' },
-                        { id: 4, q: "Don't forget to __________ these books to the library.", options: ['A. bring', 'B. borrow', 'C. take', 'D. lend'], answer: 'C. take' },
-                        { id: 5, q: 'May I __________ your pencil for a minute?', options: ['A. lend', 'B. borrow', 'C. bring', 'D. take'], answer: 'B. borrow' },
-                        { id: 6, q: 'I can __________ you my extra pen.', options: ['A. borrow', 'B. lend', 'C. take', 'D. bring'], answer: 'B. lend' },
-                        { id: 7, q: 'How __________ students are in your class?', options: ['A. much', 'B. many', 'C. little', 'D. few'], answer: 'B. many' },
-                        { id: 8, q: "We don't have __________ time left.", options: ['A. many', 'B. few', 'C. much', 'D. several'], answer: 'C. much' },
-                        { id: 9, q: 'There are only a __________ apples left in the basket.', options: ['A. little', 'B. much', 'C. few', 'D. many'], answer: 'C. few' },
-                        { id: 10, q: 'Add a __________ salt to the soup.', options: ['A. few', 'B. little', 'C. many', 'D. several'], answer: 'B. little' },
-                        { id: 11, q: 'I need to __________ my homework before dinner.', options: ['A. make', 'B. do', 'C. take', 'D. get'], answer: 'B. do' },
-                        { id: 12, q: "Let's __________ a plan for the weekend.", options: ['A. do', 'B. take', 'C. make', 'D. have'], answer: 'C. make' },
-                        { id: 13, q: 'Did you __________ the rainbow after the rain?', options: ['A. watch', 'B. look', 'C. see', 'D. stare'], answer: 'C. see' },
-                        { id: 14, q: 'We __________ a movie every Friday night.', options: ['A. see', 'B. watch', 'C. look', 'D. read'], answer: 'B. watch' },
-                        { id: 15, q: 'Please __________ at the picture carefully.', options: ['A. see', 'B. watch', 'C. look', 'D. stare'], answer: 'C. look' },
-                        { id: 16, q: 'The clown was very __________ and made everyone laugh.', options: ['A. fun', 'B. funny', 'C. bored', 'D. boring'], answer: 'B. funny' },
-                        { id: 17, q: 'The school trip was so __________. We enjoyed every minute!', options: ['A. funny', 'B. bored', 'C. fun', 'D. boring'], answer: 'C. fun' },
-                        { id: 18, q: 'I felt __________ during the long movie because nothing interesting happened.', options: ['A. boring', 'B. bored', 'C. funny', 'D. fun'], answer: 'B. bored' },
-                        { id: 19, q: 'The movie was so __________ that I fell asleep.', options: ['A. bored', 'B. boring', 'C. fun', 'D. funny'], answer: 'B. boring' },
-                        { id: 20, q: 'My mother will __________ me how to cook fried rice.', options: ['A. learn', 'B. study', 'C. teach', 'D. practice'], answer: 'C. teach' }
+                        { id: 1, q: 'Please __________ me your name.', options: ['A. say', 'B. tell', 'C. speak', 'D. talk'], answer: 'B. tell', zh: '請「告訴」我你的名字。' },
+                        { id: 2, q: "Don't forget to __________ hello to your grandmother.", options: ['A. say', 'B. tell', 'C. speak', 'D. talk'], answer: 'A. say', zh: '別忘了跟奶奶「說」哈囉（問好）。' },
+                        { id: 3, q: 'Please __________ your umbrella to school tomorrow.', options: ['A. take', 'B. bring', 'C. borrow', 'D. lend'], answer: 'B. bring', zh: '明天請「帶」你的雨傘來學校。' },
+                        { id: 4, q: "Don't forget to __________ these books to the library.", options: ['A. bring', 'B. borrow', 'C. take', 'D. lend'], answer: 'C. take', zh: '別忘了把這些書「拿去」圖書館。' },
+                        { id: 5, q: 'May I __________ your pencil for a minute?', options: ['A. lend', 'B. borrow', 'C. bring', 'D. take'], answer: 'B. borrow', zh: '我可以跟你「借（借入）」一下鉛筆嗎？' },
+                        { id: 6, q: 'I can __________ you my extra pen.', options: ['A. borrow', 'B. lend', 'C. take', 'D. bring'], answer: 'B. lend', zh: '我可以把多出來的筆「借（借出）」給你。' },
+                        { id: 7, q: 'How __________ students are in your class?', options: ['A. much', 'B. many', 'C. little', 'D. few'], answer: 'B. many', zh: '你們班上有「多少」位學生？（可數名詞）' },
+                        { id: 8, q: "We don't have __________ time left.", options: ['A. many', 'B. few', 'C. much', 'D. several'], answer: 'C. much', zh: '我們剩下的時間不「多」了。（不可數名詞）' },
+                        { id: 9, q: 'There are only a __________ apples left in the basket.', options: ['A. little', 'B. much', 'C. few', 'D. many'], answer: 'C. few', zh: '籃子裡只剩下「幾顆」蘋果了。（可數名詞）' },
+                        { id: 10, q: 'Add a __________ salt to the soup.', options: ['A. few', 'B. little', 'C. many', 'D. several'], answer: 'B. little', zh: '在湯裡加「一點點」鹽。（不可數名詞）' },
+                        { id: 11, q: 'I need to __________ my homework before dinner.', options: ['A. make', 'B. do', 'C. take', 'D. get'], answer: 'B. do', zh: '我必須在晚餐前「寫」功課。' },
+                        { id: 12, q: "Let's __________ a plan for the weekend.", options: ['A. do', 'B. take', 'C. make', 'D. have'], answer: 'C. make', zh: '我們來為週末「訂」一個計畫吧。' },
+                        { id: 13, q: 'Did you __________ the rainbow after the rain?', options: ['A. watch', 'B. look', 'C. see', 'D. stare'], answer: 'C. see', zh: '雨後你有「看見」彩虹嗎？' },
+                        { id: 14, q: 'We __________ a movie every Friday night.', options: ['A. see', 'B. watch', 'C. look', 'D. read'], answer: 'B. watch', zh: '我們每個星期五晚上都會「看」電影。' },
+                        { id: 15, q: 'Please __________ at the picture carefully.', options: ['A. see', 'B. watch', 'C. look', 'D. stare'], answer: 'C. look', zh: '請仔細「看」這張圖片。' },
+                        { id: 16, q: 'The clown was very __________ and made everyone laugh.', options: ['A. fun', 'B. funny', 'C. bored', 'D. boring'], answer: 'B. funny', zh: '這個小丑非常「滑稽好笑」，讓大家都哈哈大笑。' },
+                        { id: 17, q: 'The school trip was so __________. We enjoyed every minute!', options: ['A. funny', 'B. bored', 'C. fun', 'D. boring'], answer: 'C. fun', zh: '這次校外教學超「好玩」的，我們享受每一分鐘！' },
+                        { id: 18, q: 'I felt __________ during the long movie because nothing interesting happened.', options: ['A. boring', 'B. bored', 'C. funny', 'D. fun'], answer: 'B. bored', zh: '看這部漫長的電影時我感到很「無聊」，因為沒什麼有趣的事發生。' },
+                        { id: 19, q: 'The movie was so __________ that I fell asleep.', options: ['A. bored', 'B. boring', 'C. fun', 'D. funny'], answer: 'B. boring', zh: '這部電影太「無趣」了，以至於我睡著了。' },
+                        { id: 20, q: 'My mother will __________ me how to cook fried rice.', options: ['A. learn', 'B. study', 'C. teach', 'D. practice'], answer: 'C. teach', zh: '媽媽會「教」我怎麼炒飯。' }
                     ]
                 },
                 10: {
                     id: 10,
                     categoryId: 'expressions',
                     categoryName: 'Natural Expressions & Nuance',
+                    categoryNameZh: '道地搭配與一字多義',
                     title: 'Activity 10: One Word, Different Meanings',
+                    titleZh: '活動十：一字多義',
                     shortTitle: 'One Word, Different Meanings',
+                    shortTitleZh: '一字多義',
                     instructions: 'Read both sentences and explain what the highlighted word means in each one.',
+                    instructionsZh: '請閱讀兩句例句，並解釋標示出的單字在各句中的不同意思。',
                     type: 'dual-meaning',
+                    bannerGrad: 'from-violet-600 via-purple-600 to-fuchsia-600',
                     items: [
-                        { id: 1, word: 'WATCH', a: 'My father bought a new <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">watch</mark> yesterday.', b: 'I like to <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">watch</mark> basketball games on television.', answer: 'A: A small timepiece worn on the wrist.  |  B: To look at or observe something carefully.' },
-                        { id: 2, word: 'BAT', a: 'A <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">bat</mark> flew out of the cave at night.', b: 'The baseball player hit the ball with his <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">bat</mark>.', answer: 'A: A flying nocturnal mammal.  |  B: A wooden or metal club used to hit a ball in sports.' },
-                        { id: 3, word: 'LIGHT', a: 'Please turn on the <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">light</mark>. It is too dark.', b: 'This bag is very <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">light</mark>. I can carry it easily.', answer: 'A: A lamp or source of illumination.  |  B: Not heavy; easy to lift.' },
-                        { id: 4, word: 'RING', a: 'She wears a beautiful <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">ring</mark> on her finger.', b: 'I heard the phone <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">ring</mark> in the other room.', answer: 'A: A circular band of metal worn as jewelry.  |  B: To make a clear, bell-like sound.' },
-                        { id: 5, word: 'DATE', a: "What is today's <mark class=\"bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md\">date</mark>?", b: 'They went on a <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">date</mark> to the movies.', answer: 'A: A particular day of the month or year.  |  B: A social or romantic outing with someone.' },
-                        { id: 6, word: 'KIND', a: 'What <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">kind</mark> of music do you like?', b: 'My teacher is very <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">kind</mark> to her students.', answer: 'A: A type, sort, or category.  |  B: Friendly, generous, and caring.' },
-                        { id: 7, word: 'BOOK', a: 'I borrowed a history <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">book</mark> from the library.', b: 'I need to <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">book</mark> a hotel room for our vacation.', answer: 'A: A set of written or printed pages bound together.  |  B: To reserve something in advance.' },
-                        { id: 8, word: 'RIGHT', a: 'Turn <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">right</mark> at the next street.', b: 'Your answer is <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">right</mark>. Good job!', answer: 'A: The direction opposite to left.  |  B: Correct or accurate.' },
-                        { id: 9, word: 'MEAN', a: 'What does this English word <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">mean</mark>?', b: "Don't be <mark class=\"bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md\">mean</mark> to your younger brother.", answer: 'A: To express or represent a specific definition.  |  B: Unkind, rude, or cruel.' },
-                        { id: 10, word: 'LAST', a: 'Sunday is the <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">last</mark> day of the weekend.', b: 'The school concert will <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">last</mark> for two hours.', answer: 'A: Final; coming at the end.  |  B: To continue for a period of time.' },
-                        { id: 11, word: 'PARK', a: 'Children are playing in the <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">park</mark>.', b: 'Please <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">park</mark> your bicycle near the entrance.', answer: 'A: A public green area for recreation and play.  |  B: To stop and leave a vehicle in a place.' },
-                        { id: 12, word: 'MATCH', a: 'Our school won the basketball <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">match</mark>.', b: 'He used a <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">match</mark> to light the candle.', answer: 'A: A sports game or competition.  |  B: A small stick with a tip that ignites to make fire.' },
-                        { id: 13, word: 'SPRING', a: 'Flowers bloom in <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">spring</mark>.', b: 'The cat can <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">spring</mark> over the fence.', answer: 'A: The season between winter and summer.  |  B: To jump or leap suddenly.' },
-                        { id: 14, word: 'BANK', a: 'My mother went to the <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">bank</mark> to get some money.', b: 'We sat on the <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">bank</mark> of the river.', answer: 'A: A financial institution for money.  |  B: The sloping land alongside a river or stream.' },
-                        { id: 15, word: 'CAN', a: 'I <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">can</mark> swim very well.', b: 'She opened a <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">can</mark> of orange juice.', answer: 'A: To be able to do something.  |  B: A metal container for food or drinks.' },
-                        { id: 16, word: 'FLY', a: 'A <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">fly</mark> is sitting on the table.', b: 'We will <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">fly</mark> to Japan next month.', answer: 'A: A small winged insect.  |  B: To travel through the air in an airplane.' },
-                        { id: 17, word: 'ROCK', a: 'He picked up a small <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">rock</mark> from the ground.', b: 'The boat began to <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">rock</mark> from side to side.', answer: 'A: A hard piece of stone.  |  B: To move gently back and forth or side to side.' },
-                        { id: 18, word: 'TRAIN', a: 'We took the <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">train</mark> to Taipei.', b: 'The coach will <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">train</mark> the basketball players every afternoon.', answer: 'A: A connected series of railway cars for passengers.  |  B: To teach and practice skills for a sport or job.' },
-                        { id: 19, word: 'WAVE', a: 'She gave her friend a friendly <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">wave</mark>.', b: 'A large ocean <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">wave</mark> hit the beach.', answer: 'A: Moving your hand to say hello or goodbye.  |  B: A moving ridge of water on the sea.' },
-                        { id: 20, word: 'FAIR', a: 'The teacher was <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">fair</mark> and treated every student equally.', b: 'We visited the night <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">fair</mark> and played several games.', answer: 'A: Just, honest, and treating everyone equally.  |  B: A public event or market with games and stalls.' }
+                        { id: 1, word: 'WATCH', a: 'My father bought a new <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">watch</mark> yesterday.', b: 'I like to <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">watch</mark> basketball games on television.', zhA: '爸爸昨天買了一支新「手錶」。', zhB: '我喜歡在電視上「觀看」籃球比賽。', answer: 'A: A small timepiece worn on the wrist.  |  B: To look at or observe something carefully.', answerZh: 'A：手錶  |  B：觀看' },
+                        { id: 2, word: 'BAT', a: 'A <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">bat</mark> flew out of the cave at night.', b: 'The baseball player hit the ball with his <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">bat</mark>.', zhA: '一隻「蝙蝠」在夜晚飛出洞穴。', zhB: '棒球選手用他的「球棒」擊球。', answer: 'A: A flying nocturnal mammal.  |  B: A wooden or metal club used to hit a ball in sports.', answerZh: 'A：蝙蝠  |  B：球棒' },
+                        { id: 3, word: 'LIGHT', a: 'Please turn on the <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">light</mark>. It is too dark.', b: 'This bag is very <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">light</mark>. I can carry it easily.', zhA: '請打開「電燈」，這裡太暗了。', zhB: '這個袋子很「輕」，我可以輕鬆提起來。', answer: 'A: A lamp or source of illumination.  |  B: Not heavy; easy to lift.', answerZh: 'A：電燈／光線  |  B：輕的' },
+                        { id: 4, word: 'RING', a: 'She wears a beautiful <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">ring</mark> on her finger.', b: 'I heard the phone <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">ring</mark> in the other room.', zhA: '她手指上戴著一枚美麗的「戒指」。', zhB: '我聽到另一個房間的電話「響了」。', answer: 'A: A circular band of metal worn as jewelry.  |  B: To make a clear, bell-like sound.', answerZh: 'A：戒指  |  B：響鈴' },
+                        { id: 5, word: 'DATE', a: "What is today's <mark class=\"bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md\">date</mark>?", b: 'They went on a <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">date</mark> to the movies.', zhA: '今天是幾月幾號（「日期」）？', zhB: '他們去「約會」看電影。', answer: 'A: A particular day of the month or year.  |  B: A social or romantic outing with someone.', answerZh: 'A：日期  |  B：約會' },
+                        { id: 6, word: 'KIND', a: 'What <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">kind</mark> of music do you like?', b: 'My teacher is very <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">kind</mark> to her students.', zhA: '你喜歡哪一「種」音樂？', zhB: '我的老師對學生非常「親切善良」。', answer: 'A: A type, sort, or category.  |  B: Friendly, generous, and caring.', answerZh: 'A：種類  |  B：親切的、善良的' },
+                        { id: 7, word: 'BOOK', a: 'I borrowed a history <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">book</mark> from the library.', b: 'I need to <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">book</mark> a hotel room for our vacation.', zhA: '我從圖書館借了一本歷史「書」。', zhB: '我需要為我們的假期「預訂」一間飯店房間。', answer: 'A: A set of written or printed pages bound together.  |  B: To reserve something in advance.', answerZh: 'A：書籍  |  B：預訂' },
+                        { id: 8, word: 'RIGHT', a: 'Turn <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">right</mark> at the next street.', b: 'Your answer is <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">right</mark>. Good job!', zhA: '在下一個街口向「右」轉。', zhB: '你的答案是「正確的」。做得好！', answer: 'A: The direction opposite to left.  |  B: Correct or accurate.', answerZh: 'A：右邊  |  B：正確的' },
+                        { id: 9, word: 'MEAN', a: 'What does this English word <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">mean</mark>?', b: "Don't be <mark class=\"bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md\">mean</mark> to your younger brother.", zhA: '這個英文單字是什麼「意思」？', zhB: '不要對你弟弟那麼「刻薄／兇」。', answer: 'A: To express or represent a specific definition.  |  B: Unkind, rude, or cruel.', answerZh: 'A：意思是  |  B：刻薄的、不友善的' },
+                        { id: 10, word: 'LAST', a: 'Sunday is the <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">last</mark> day of the weekend.', b: 'The school concert will <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">last</mark> for two hours.', zhA: '星期天是週末的「最後」一天。', zhB: '學校音樂會將會「持續」兩個小時。', answer: 'A: Final; coming at the end.  |  B: To continue for a period of time.', answerZh: 'A：最後的  |  B：持續' },
+                        { id: 11, word: 'PARK', a: 'Children are playing in the <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">park</mark>.', b: 'Please <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">park</mark> your bicycle near the entrance.', zhA: '孩子們正在「公園」裡玩耍。', zhB: '請把你的腳踏車「停放」在入口附近。', answer: 'A: A public green area for recreation and play.  |  B: To stop and leave a vehicle in a place.', answerZh: 'A：公園  |  B：停車' },
+                        { id: 12, word: 'MATCH', a: 'Our school won the basketball <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">match</mark>.', b: 'He used a <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">match</mark> to light the candle.', zhA: '我們學校贏得了籃球「比賽」。', zhB: '他用一根「火柴」點亮了蠟燭。', answer: 'A: A sports game or competition.  |  B: A small stick with a tip that ignites to make fire.', answerZh: 'A：比賽  |  B：火柴' },
+                        { id: 13, word: 'SPRING', a: 'Flowers bloom in <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">spring</mark>.', b: 'The cat can <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">spring</mark> over the fence.', zhA: '花朵在「春天」盛開。', zhB: '這隻貓可以「跳躍」過圍欄。', answer: 'A: The season between winter and summer.  |  B: To jump or leap suddenly.', answerZh: 'A：春天  |  B：跳躍' },
+                        { id: 14, word: 'BANK', a: 'My mother went to the <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">bank</mark> to get some money.', b: 'We sat on the <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">bank</mark> of the river.', zhA: '媽媽去「銀行」領了一些錢。', zhB: '我們坐在河「岸」邊。', answer: 'A: A financial institution for money.  |  B: The sloping land alongside a river or stream.', answerZh: 'A：銀行  |  B：河岸' },
+                        { id: 15, word: 'CAN', a: 'I <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">can</mark> swim very well.', b: 'She opened a <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">can</mark> of orange juice.', zhA: '我「會／能夠」游得很好。', zhB: '她打開了一「罐」柳橙汁。', answer: 'A: To be able to do something.  |  B: A metal container for food or drinks.', answerZh: 'A：能夠、會  |  B：罐子、易開罐' },
+                        { id: 16, word: 'FLY', a: 'A <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">fly</mark> is sitting on the table.', b: 'We will <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">fly</mark> to Japan next month.', zhA: '一隻「蒼蠅」正停在桌子上。', zhB: '我們下個月要「搭飛機飛往」日本。', answer: 'A: A small winged insect.  |  B: To travel through the air in an airplane.', answerZh: 'A：蒼蠅  |  B：飛往、搭飛機' },
+                        { id: 17, word: 'ROCK', a: 'He picked up a small <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">rock</mark> from the ground.', b: 'The boat began to <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">rock</mark> from side to side.', zhA: '他從地上撿起一顆小「石頭」。', zhB: '小船開始左右「搖晃」。', answer: 'A: A hard piece of stone.  |  B: To move gently back and forth or side to side.', answerZh: 'A：石頭  |  B：搖晃' },
+                        { id: 18, word: 'TRAIN', a: 'We took the <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">train</mark> to Taipei.', b: 'The coach will <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">train</mark> the basketball players every afternoon.', zhA: '我們搭「火車」去台北。', zhB: '教練每天下午都會「訓練」籃球員。', answer: 'A: A connected series of railway cars for passengers.  |  B: To teach and practice skills for a sport or job.', answerZh: 'A：火車  |  B：訓練' },
+                        { id: 19, word: 'WAVE', a: 'She gave her friend a friendly <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">wave</mark>.', b: 'A large ocean <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">wave</mark> hit the beach.', zhA: '她友善地向朋友「揮手」。', zhB: '一道巨大的海「浪」拍打在沙灘上。', answer: 'A: Moving your hand to say hello or goodbye.  |  B: A moving ridge of water on the sea.', answerZh: 'A：揮手  |  B：海浪' },
+                        { id: 20, word: 'FAIR', a: 'The teacher was <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">fair</mark> and treated every student equally.', b: 'We visited the night <mark class="bg-purple-100 text-purple-900 font-bold px-1.5 py-0.5 rounded-md">fair</mark> and played several games.', zhA: '老師很「公平」，平等對待每一位學生。', zhB: '我們逛了夜「市／園遊會」，玩了好幾個遊戲。', answer: 'A: Just, honest, and treating everyone equally.  |  B: A public event or market with games and stalls.', answerZh: 'A：公平的  |  B：市集／園遊會' }
                     ]
                 }
             };
 
-            // 4 Organized Categories for the Home Dashboard
+            // 4 Vibrant, Colorful Categories for the Home Dashboard
             const CATEGORIES = [
                 {
                     id: 'spelling',
                     title: 'Spelling & Proofreading',
+                    titleZh: '拼字與校對',
                     subtitle: 'Identify correct spellings and spot errors in a story',
-                    badgeBg: 'bg-indigo-600',
-                    cardBg: 'bg-indigo-50/70 border-indigo-200',
-                    titleColor: 'text-indigo-950',
-                    btnHover: 'hover:border-indigo-400 hover:bg-indigo-50/60',
+                    subtitleZh: '辨識正確拼字並找出文章中的拼寫錯誤',
+                    cardGrad: 'from-rose-500 via-pink-500 to-orange-400',
+                    badgeBg: 'bg-rose-600',
+                    btnHover: 'hover:bg-rose-50 hover:border-rose-300',
                     icon: 'M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z',
                     activityIds: [1, 2]
                 },
                 {
                     id: 'grammar',
                     title: 'Word Choice & Grammar',
+                    titleZh: '用字與文法',
                     subtitle: 'Master confusing words, word forms, and precise usage',
-                    badgeBg: 'bg-sky-600',
-                    cardBg: 'bg-sky-50/70 border-sky-200',
-                    titleColor: 'text-sky-950',
-                    btnHover: 'hover:border-sky-400 hover:bg-sky-50/60',
+                    subtitleZh: '精通易混淆字、詞性變化與精準用字',
+                    cardGrad: 'from-sky-500 via-blue-500 to-indigo-500',
+                    badgeBg: 'bg-blue-600',
+                    btnHover: 'hover:bg-sky-50 hover:border-sky-300',
                     icon: 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z',
                     activityIds: [3, 4, 9]
                 },
                 {
                     id: 'vocabulary',
                     title: 'Vocabulary Building',
+                    titleZh: '字彙擴充',
                     subtitle: 'Expand your word bank with synonyms, antonyms, and clues',
+                    subtitleZh: '透過同義詞、反義詞與上下文線索增加字彙量',
+                    cardGrad: 'from-emerald-500 via-teal-500 to-cyan-500',
                     badgeBg: 'bg-teal-600',
-                    cardBg: 'bg-teal-50/70 border-teal-200',
-                    titleColor: 'text-teal-950',
-                    btnHover: 'hover:border-teal-400 hover:bg-teal-50/60',
+                    btnHover: 'hover:bg-teal-50 hover:border-teal-300',
                     icon: 'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253',
                     activityIds: [5, 6, 7]
                 },
                 {
                     id: 'expressions',
                     title: 'Natural Expressions & Nuance',
+                    titleZh: '道地搭配與一字多義',
                     subtitle: 'Fix unnatural collocations and explore multiple meanings',
+                    subtitleZh: '修正不自然的英文搭配詞並探索一字多義',
+                    cardGrad: 'from-violet-600 via-purple-500 to-fuchsia-500',
                     badgeBg: 'bg-purple-600',
-                    cardBg: 'bg-purple-50/70 border-purple-200',
-                    titleColor: 'text-purple-950',
-                    btnHover: 'hover:border-purple-400 hover:bg-purple-50/60',
+                    btnHover: 'hover:bg-purple-50 hover:border-purple-300',
                     icon: 'M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z',
                     activityIds: [8, 10]
                 }
@@ -604,7 +743,8 @@
                 currentItemIndex: 0,
                 isAnswerRevealed: false,
                 highlightPassageErrors: false,
-                // Stores user answers keyed by `${actId}_${itemIndex}`
+                showZh: false,        // Traditional Chinese translation toggle
+                fontScale: 100,       // Text size percentage (80% to 150%)
                 responses: {}
             };
 
@@ -613,11 +753,76 @@
             }
 
             /* =========================================================================
-               3. RENDER CATEGORY BOXES (HOME VIEW)
+               3. TEXT SIZE (- / +) & TRADITIONAL CHINESE UI SYNC
+               ========================================================================= */
+
+            function applyFontScale() {
+                document.documentElement.style.setProperty('--user-font-scale', `${state.fontScale}%`);
+                const resetBtn = document.getElementById('fontResetBtn');
+                if (resetBtn) resetBtn.textContent = `${state.fontScale}%`;
+            }
+
+            function syncStaticTranslations() {
+                const zh = state.showZh;
+
+                // Translate button active appearance
+                const tBtn = document.getElementById('translateBtn');
+                const tLabel = document.getElementById('translateBtnLabel');
+                if (zh) {
+                    tLabel.textContent = '隱藏繁中';
+                    tBtn.className = 'inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-2xl bg-slate-800 hover:bg-slate-900 active:scale-95 text-amber-300 font-bold text-xs sm:text-sm shadow-sm border-b-2 border-slate-950 transition cursor-pointer';
+                } else {
+                    tLabel.textContent = '繁體中文';
+                    tBtn.className = 'inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-500 hover:to-orange-600 active:scale-95 text-white font-bold text-xs sm:text-sm shadow-sm border-b-2 border-orange-600/60 transition cursor-pointer';
+                }
+
+                // Header & Dashboard labels
+                document.getElementById('appMainTitle').textContent = zh
+                    ? 'Grade 7 英文寫作互動教室'
+                    : 'Grade 7 English Writing Studio';
+                document.getElementById('backBtnLabel').textContent = zh ? '返回分類' : 'Categories';
+                document.getElementById('resetBtnLabel').textContent = zh ? '重設' : 'Reset';
+                document.getElementById('homeHeading').textContent = zh
+                    ? '選擇你的寫作挑戰！ (Pick Your Writing Challenge)'
+                    : 'Pick Your Writing Challenge!';
+                document.getElementById('homeSubheading').textContent = zh
+                    ? '4 大彩色主題學習區 • 共 10 個互動英文寫作活動'
+                    : 'Explore 4 colorful skill zones • 10 interactive writing activities';
+                document.getElementById('tipBadge').textContent = zh
+                    ? '小提示：可用 ← / → 方向鍵或滑動切換題目'
+                    : 'Use ← / → keys or swipe slides';
+
+                // Bottom nav buttons
+                document.getElementById('prevBtnText').textContent = zh ? '上一題' : 'Previous';
+                document.getElementById('jumpLabel').textContent = zh ? '跳至：' : 'Jump:';
+                document.getElementById('answerHeaderLabel').textContent = zh ? '正確答案 (Correct Answer)' : 'Correct Answer';
+
+                // Re-render active view
+                if (state.currentActivityId) {
+                    const act = ACTIVITIES[state.currentActivityId];
+                    document.getElementById('headerSubtitle').textContent = zh
+                        ? `${act.categoryNameZh} • ${act.titleZh}`
+                        : `${act.categoryName} • ${act.title}`;
+                    document.getElementById('actCategoryBadge').textContent = zh ? act.categoryNameZh : act.categoryName;
+                    document.getElementById('actTitle').textContent = zh ? `${act.title} — ${act.titleZh}` : act.title;
+                    document.getElementById('actInstructions').textContent = zh ? act.instructionsZh : act.instructions;
+                    renderCurrentSlide(true);
+                } else {
+                    document.getElementById('headerSubtitle').textContent = zh
+                        ? '點擊下方彩色分類方塊開始練習'
+                        : 'Choose a colorful category box to start';
+                    renderCategoriesDashboard();
+                }
+            }
+
+            /* =========================================================================
+               4. RENDER COLORFUL CATEGORY BOXES (HOME VIEW)
                ========================================================================= */
 
             function renderCategoriesDashboard() {
                 const grid = document.getElementById('categoriesGrid');
+                const zh = state.showZh;
+
                 grid.innerHTML = CATEGORIES.map(cat => {
                     const activityButtons = cat.activityIds.map(actId => {
                         const act = ACTIVITIES[actId];
@@ -631,39 +836,50 @@
 
                         return `
                             <button type="button" data-open-activity="${act.id}"
-                                class="w-full text-left p-3 sm:p-3.5 rounded-2xl bg-white border border-slate-200/90 ${cat.btnHover} shadow-2xs transition flex items-center justify-between gap-3 cursor-pointer group">
+                                class="w-full text-left p-3 sm:p-3.5 rounded-2xl bg-white/95 backdrop-blur-xs border-2 border-white/80 ${cat.btnHover} shadow-sm hover:shadow-md hover:-translate-y-0.5 transition flex items-center justify-between gap-3 cursor-pointer group">
                                 <div class="flex items-center gap-3 min-w-0">
-                                    <span class="w-8 h-8 rounded-xl ${cat.badgeBg} text-white font-extrabold text-xs flex items-center justify-center shrink-0 shadow-xs">
+                                    <span class="w-9 h-9 rounded-xl ${cat.badgeBg} text-white font-display font-bold text-sm flex items-center justify-center shrink-0 shadow-sm">
                                         ${act.id}
                                     </span>
                                     <div class="min-w-0">
-                                        <div class="text-sm font-bold text-slate-900 truncate">${act.shortTitle}</div>
-                                        <div class="text-[11px] text-slate-500 font-medium">
-                                            ${act.items.length} items ${answeredCount > 0 ? `&bull; <span class="text-emerald-600 font-semibold">${answeredCount} answered</span>` : ''}
+                                        <div class="text-sm sm:text-[15px] font-bold text-slate-900 truncate">
+                                            ${act.shortTitle}
+                                            ${zh ? `<span class="text-xs font-semibold text-indigo-600 ml-1">(${act.shortTitleZh})</span>` : ''}
+                                        </div>
+                                        <div class="text-[11px] text-slate-500 font-semibold">
+                                            ${act.items.length} ${zh ? '題' : 'items'}
+                                            ${answeredCount > 0 ? `&bull; <span class="text-emerald-600 font-bold">${answeredCount} ${zh ? '已完成' : 'answered'}</span>` : ''}
                                         </div>
                                     </div>
                                 </div>
-                                <svg class="w-4 h-4 text-slate-400 group-hover:text-slate-700 group-hover:translate-x-0.5 transition shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
-                                </svg>
+                                <span class="w-7 h-7 rounded-full bg-slate-100 group-hover:bg-white flex items-center justify-center shrink-0 transition">
+                                    <svg class="w-4 h-4 text-slate-500 group-hover:text-slate-900 group-hover:translate-x-0.5 transition" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                                    </svg>
+                                </span>
                             </button>
                         `;
                     }).join('');
 
                     return `
-                        <div class="rounded-3xl border ${cat.cardBg} p-4 sm:p-5 flex flex-col justify-between gap-3 shadow-xs min-h-0">
-                            <div class="flex items-center gap-3 shrink-0">
-                                <div class="w-10 h-10 rounded-2xl ${cat.badgeBg} text-white flex items-center justify-center shrink-0 shadow-sm">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <div class="rounded-[2rem] bg-gradient-to-br ${cat.cardGrad} p-4 sm:p-5 flex flex-col justify-between gap-3 shadow-lg border-2 border-white/60 min-h-0 relative overflow-hidden">
+                            <!-- Subtle Decorative Circle -->
+                            <div class="pointer-events-none absolute -right-8 -top-8 w-32 h-32 rounded-full bg-white/15"></div>
+
+                            <div class="flex items-center gap-3 shrink-0 relative z-10">
+                                <div class="w-11 h-11 rounded-2xl bg-white/25 backdrop-blur-xs text-white flex items-center justify-center shrink-0 border border-white/30 shadow-xs">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="${cat.icon}"/>
                                     </svg>
                                 </div>
-                                <div class="min-w-0">
-                                    <h3 class="text-base sm:text-lg font-extrabold ${cat.titleColor} leading-tight truncate">${cat.title}</h3>
-                                    <p class="text-xs text-slate-600 truncate">${cat.subtitle}</p>
+                                <div class="min-w-0 text-white">
+                                    <h3 class="font-display text-lg sm:text-xl font-bold leading-tight truncate drop-shadow-2xs">
+                                        ${cat.title} ${zh ? `<span class="text-sm font-bold text-white/95">• ${cat.titleZh}</span>` : ''}
+                                    </h3>
+                                    <p class="text-xs text-white/90 font-medium truncate">${zh ? cat.subtitleZh : cat.subtitle}</p>
                                 </div>
                             </div>
-                            <div class="flex-1 flex flex-col justify-center gap-2">
+                            <div class="flex-1 flex flex-col justify-center gap-2 relative z-10">
                                 ${activityButtons}
                             </div>
                         </div>
@@ -672,7 +888,7 @@
             }
 
             /* =========================================================================
-               4. RENDER ACTIVE SLIDE (LANDSCAPE VIEW)
+               5. RENDER ACTIVE SLIDE (LANDSCAPE VIEW)
                ========================================================================= */
 
             function openActivity(actId, itemIndex = 0) {
@@ -681,6 +897,7 @@
                 state.isAnswerRevealed = false;
 
                 const act = ACTIVITIES[state.currentActivityId];
+                const zh = state.showZh;
 
                 // Switch views
                 document.getElementById('homeView').classList.add('hidden');
@@ -689,19 +906,25 @@
                 document.getElementById('backToCategoriesBtn').classList.remove('hidden');
                 document.getElementById('backToCategoriesBtn').classList.add('inline-flex');
 
-                // Update header & subheader
-                document.getElementById('headerSubtitle').textContent = `${act.categoryName} • ${act.title}`;
-                document.getElementById('actCategoryBadge').textContent = act.categoryName;
-                document.getElementById('actTitle').textContent = act.title;
-                document.getElementById('actInstructions').textContent = act.instructions;
+                // Apply category gradient theme to the top banner
+                const banner = document.getElementById('activityBanner');
+                banner.className = `shrink-0 mb-3 flex flex-wrap items-center justify-between gap-2 rounded-3xl px-4 sm:px-5 py-3 text-white shadow-md bg-gradient-to-r ${act.bannerGrad}`;
+
+                // Update header & banner text
+                document.getElementById('headerSubtitle').textContent = zh
+                    ? `${act.categoryNameZh} • ${act.titleZh}`
+                    : `${act.categoryName} • ${act.title}`;
+                document.getElementById('actCategoryBadge').textContent = zh ? act.categoryNameZh : act.categoryName;
+                document.getElementById('actTitle').textContent = zh ? `${act.title} — ${act.titleZh}` : act.title;
+                document.getElementById('actInstructions').textContent = zh ? act.instructionsZh : act.instructions;
 
                 // Populate jump dropdown
                 const jumpSelect = document.getElementById('itemJumpSelect');
-                jumpSelect.innerHTML = act.items.map((item, idx) =>
-                    `<option value="${idx}">Item ${idx + 1} of ${act.items.length}</option>`
+                jumpSelect.innerHTML = act.items.map((_, idx) =>
+                    `<option value="${idx}">${zh ? `第 ${idx + 1} / ${act.items.length} 題` : `Item ${idx + 1} of ${act.items.length}`}</option>`
                 ).join('');
 
-                renderCurrentSlide();
+                renderCurrentSlide(false);
             }
 
             function goHome() {
@@ -711,51 +934,74 @@
                 document.getElementById('homeView').classList.remove('hidden');
                 document.getElementById('backToCategoriesBtn').classList.add('hidden');
                 document.getElementById('backToCategoriesBtn').classList.remove('inline-flex');
-                document.getElementById('headerSubtitle').textContent = 'Select a category box to begin';
-                renderCategoriesDashboard();
+                syncStaticTranslations();
             }
 
-            function renderCurrentSlide() {
+            function zhPill(text) {
+                if (!state.showZh || !text) return '';
+                return `
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-amber-50 border-2 border-amber-200 text-amber-950 font-semibold text-[0.95em] mt-3 shadow-2xs">
+                        <span class="text-[0.75em] font-extrabold px-2 py-0.5 rounded-lg bg-amber-400 text-amber-950 shrink-0">繁中</span>
+                        <span>${escapeHtml(text)}</span>
+                    </div>
+                `;
+            }
+
+            function renderCurrentSlide(preserveReveal = false) {
                 const act = ACTIVITIES[state.currentActivityId];
                 const idx = state.currentItemIndex;
                 const item = act.items[idx];
                 const total = act.items.length;
                 const saved = state.responses[getResponseKey(act.id, idx)];
+                const zh = state.showZh;
 
-                // Reset reveal state when changing slides
-                state.isAnswerRevealed = false;
-                updateAnswerPanel(item.answer);
+                if (!preserveReveal) {
+                    state.isAnswerRevealed = false;
+                }
+                updateAnswerPanel(item);
 
                 // Sync progress UI
-                document.getElementById('itemJumpSelect').value = String(idx);
-                document.getElementById('progressText').textContent = `Item ${idx + 1} of ${total}`;
+                const jumpSelect = document.getElementById('itemJumpSelect');
+                jumpSelect.innerHTML = act.items.map((_, i) =>
+                    `<option value="${i}" ${i === idx ? 'selected' : ''}>${zh ? `第 ${i + 1} / ${total} 題` : `Item ${i + 1} of ${total}`}</option>`
+                ).join('');
+
+                document.getElementById('progressText').textContent = zh
+                    ? `第 ${idx + 1} 題 / 共 ${total} 題`
+                    : `Item ${idx + 1} of ${total}`;
                 document.getElementById('progressBar').style.width = `${((idx + 1) / total) * 100}%`;
 
-                // Previous / Next buttons state
+                // Previous / Next buttons
                 const prevBtn = document.getElementById('prevBtn');
                 const nextBtnText = document.getElementById('nextBtnText');
                 prevBtn.disabled = idx === 0;
-                nextBtnText.textContent = idx === total - 1 ? 'Finish Activity' : 'Next';
+                if (idx === total - 1) {
+                    nextBtnText.textContent = zh ? '完成活動' : 'Finish Activity';
+                } else {
+                    nextBtnText.textContent = zh ? '下一題' : 'Next';
+                }
 
                 const slideContent = document.getElementById('slideContent');
                 let html = '';
 
-                // Render by Activity Type (Optimized for Landscape)
                 if (act.type === 'mc-spelling') {
                     html = `
-                        <div class="max-w-3xl w-full mx-auto text-center space-y-6">
+                        <div class="max-w-3xl w-full mx-auto text-center space-y-5 slide-animate">
                             <div>
-                                <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 mb-2">
-                                    Question ${item.id} of ${total}
+                                <span class="inline-block text-[0.8em] font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full bg-rose-100 text-rose-700 mb-2">
+                                    ${zh ? `第 ${item.id} 題 / 共 ${total} 題` : `Question ${item.id} of ${total}`}
                                 </span>
-                                <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">Which word is spelled correctly?</h3>
+                                <h3 class="font-display text-[1.5em] sm:text-[1.75em] font-bold text-slate-900">
+                                    Which word is spelled correctly?
+                                </h3>
+                                ${zhPill(`中文意思：${item.zh}`)}
                             </div>
-                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
                                 ${item.options.map((opt) => {
                                     const selected = saved === opt;
                                     return `
                                         <button type="button" data-select-opt="${escapeAttr(opt)}"
-                                            class="p-5 sm:p-6 rounded-2xl border-2 text-lg sm:text-xl font-bold transition cursor-pointer ${selected ? 'border-indigo-600 bg-indigo-50 text-indigo-900 shadow-sm' : 'border-slate-200 bg-slate-50/70 hover:border-indigo-300 hover:bg-white text-slate-800'}">
+                                            class="p-5 sm:p-6 rounded-2xl border-2 border-b-4 text-[1.25em] font-extrabold transition cursor-pointer active:translate-y-0.5 ${selected ? 'border-rose-500 bg-gradient-to-br from-rose-500 to-pink-500 text-white shadow-md' : 'border-slate-200 bg-slate-50 hover:border-rose-300 hover:bg-rose-50/50 text-slate-800'}">
                                             ${opt}
                                         </button>
                                     `;
@@ -766,65 +1012,81 @@
                 } else if (act.type === 'passage-errors') {
                     const wrongVal = saved?.wrong || '';
                     const correctVal = saved?.correct || '';
-                    const passageHtml = activity2Paragraphs.map(p => `<p>${p}</p>`).join('');
+                    const passageHtml = activity2Paragraphs.map((p, pIdx) => `
+                        <p>${p}</p>
+                        ${zh ? `<p class="text-[0.88em] text-amber-900 bg-amber-100/80 rounded-xl px-3 py-2 border border-amber-200">${activity2ParagraphsZh[pIdx]}</p>` : ''}
+                    `).join('');
 
                     html = `
-                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 h-full items-center">
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 h-full items-center slide-animate">
                             <!-- Left: Reading Passage -->
-                            <div class="lg:col-span-7 bg-amber-50/70 border border-amber-200 rounded-2xl p-4 sm:p-5 flex flex-col justify-between h-full">
-                                <div class="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-amber-200/70">
-                                    <span class="text-xs font-extrabold uppercase tracking-wider text-amber-900">Reading Passage</span>
+                            <div class="lg:col-span-7 bg-gradient-to-br from-amber-50 to-orange-50/60 border-2 border-amber-200 rounded-3xl p-4 sm:p-5 flex flex-col justify-between max-h-full overflow-y-auto thin-scroll">
+                                <div class="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-amber-200/80 shrink-0">
+                                    <span class="text-xs font-extrabold uppercase tracking-wider text-amber-900">
+                                        ${zh ? '閱讀短文 (Reading Passage)' : 'Reading Passage'}
+                                    </span>
                                     <button type="button" id="togglePassageHighlightBtn"
-                                        class="text-xs font-bold px-3 py-1.5 rounded-lg bg-amber-200/90 hover:bg-amber-300 text-amber-950 transition cursor-pointer">
-                                        ${state.highlightPassageErrors ? 'Hide Error Highlights' : 'Highlight Misspelled Words'}
+                                        class="text-xs font-bold px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-amber-950 shadow-2xs transition cursor-pointer">
+                                        ${state.highlightPassageErrors
+                                            ? (zh ? '隱藏錯誤標示' : 'Hide Error Highlights')
+                                            : (zh ? '標示拼錯的字' : 'Highlight Misspelled Words')}
                                     </button>
                                 </div>
-                                <div id="passageBody" class="space-y-2.5 text-xs sm:text-sm lg:text-[15px] leading-relaxed text-slate-800 select-text">
+                                <div id="passageBody" class="space-y-2.5 text-[0.95em] leading-relaxed text-slate-800 select-text">
                                     ${passageHtml}
                                 </div>
                             </div>
 
                             <!-- Right: Current Error Input Card -->
-                            <div class="lg:col-span-5 bg-slate-50 border border-slate-200 rounded-2xl p-5 flex flex-col justify-center space-y-4">
+                            <div class="lg:col-span-5 bg-rose-50/60 border-2 border-rose-200 rounded-3xl p-5 flex flex-col justify-center space-y-4">
                                 <div>
-                                    <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-100 text-amber-800">
-                                        Error #${item.id} of ${total}
+                                    <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-rose-500 text-white">
+                                        ${zh ? `第 ${item.id} 個錯誤 / 共 ${total} 個` : `Error #${item.id} of ${total}`}
                                     </span>
-                                    <h3 class="text-lg font-extrabold text-slate-900 mt-2">Record Misspelled Word</h3>
-                                    <p class="text-xs text-slate-500 mt-0.5">Find error #${item.id} in the passage and write the correction below.</p>
+                                    <h3 class="font-display text-[1.25em] font-bold text-slate-900 mt-2">
+                                        ${zh ? '寫出拼錯字與正確拼法' : 'Record Misspelled Word'}
+                                    </h3>
+                                    ${zhPill(item.zh)}
                                 </div>
                                 <div>
-                                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Misspelled Word</label>
-                                    <input type="text" data-field="wrong" value="${escapeAttr(wrongVal)}" placeholder="Type the misspelled word..."
-                                        class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm sm:text-base font-medium focus:outline-none focus:ring-2 focus:ring-amber-500">
+                                    <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-1">
+                                        ${zh ? '拼錯的字 (Misspelled Word)' : 'Misspelled Word'}
+                                    </label>
+                                    <input type="text" data-field="wrong" value="${escapeAttr(wrongVal)}" placeholder="${zh ? '輸入短文中拼錯的字...' : 'Type the misspelled word...'}"
+                                        class="w-full px-4 py-2.5 rounded-xl border-2 border-rose-200 bg-white text-[1em] font-semibold focus:outline-none focus:border-rose-500">
                                 </div>
                                 <div>
-                                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Correct Spelling</label>
-                                    <input type="text" data-field="correct" value="${escapeAttr(correctVal)}" placeholder="Type the correct spelling..."
-                                        class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm sm:text-base font-medium focus:outline-none focus:ring-2 focus:ring-amber-500">
+                                    <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-1">
+                                        ${zh ? '正確拼法 (Correct Spelling)' : 'Correct Spelling'}
+                                    </label>
+                                    <input type="text" data-field="correct" value="${escapeAttr(correctVal)}" placeholder="${zh ? '輸入正確的拼字...' : 'Type the correct spelling...'}"
+                                        class="w-full px-4 py-2.5 rounded-xl border-2 border-rose-200 bg-white text-[1em] font-semibold focus:outline-none focus:border-rose-500">
                                 </div>
                             </div>
                         </div>
                     `;
                 } else if (act.type === 'confused-words') {
                     const blankDisplay = saved
-                        ? `<span class="inline-block px-3 py-0.5 mx-1 rounded-xl bg-sky-100 text-sky-900 border-b-2 border-sky-600 font-extrabold">${escapeHtml(saved)}</span>`
-                        : `<span class="inline-block w-24 mx-1 border-b-2 border-dashed border-slate-400">&nbsp;</span>`;
+                        ? `<span class="inline-block px-3.5 py-0.5 mx-1 rounded-xl bg-sky-100 text-sky-900 border-b-4 border-sky-500 font-extrabold">${escapeHtml(saved)}</span>`
+                        : `<span class="inline-block w-24 mx-1 border-b-4 border-dashed border-sky-400">&nbsp;</span>`;
 
                     html = `
-                        <div class="max-w-3xl w-full mx-auto text-center space-y-7">
-                            <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-sky-100 text-sky-800">
-                                Question ${item.id} of ${total}
+                        <div class="max-w-3xl w-full mx-auto text-center space-y-6 slide-animate">
+                            <span class="inline-block text-[0.8em] font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full bg-sky-100 text-sky-800">
+                                ${zh ? `第 ${item.id} 題 / 共 ${total} 題` : `Question ${item.id} of ${total}`}
                             </span>
-                            <p class="text-2xl sm:text-3xl font-bold text-slate-900 leading-snug">
-                                ${item.before ? `${item.before} ` : ''}${blankDisplay}${item.after.startsWith('.') || item.after.startsWith('?') ? '' : ' '}${item.after}
-                            </p>
-                            <div class="flex flex-wrap items-center justify-center gap-3">
+                            <div>
+                                <p class="text-[1.6em] sm:text-[1.9em] font-extrabold text-slate-900 leading-snug">
+                                    ${item.before ? `${item.before} ` : ''}${blankDisplay}${item.after.startsWith('.') || item.after.startsWith('?') ? '' : ' '}${item.after}
+                                </p>
+                                ${zhPill(item.zh)}
+                            </div>
+                            <div class="flex flex-wrap items-center justify-center gap-3.5 pt-2">
                                 ${item.choices.map(c => {
                                     const selected = saved === c;
                                     return `
                                         <button type="button" data-select-opt="${escapeAttr(c)}"
-                                            class="min-w-[120px] px-6 py-3.5 rounded-2xl border-2 text-lg font-bold transition cursor-pointer ${selected ? 'border-sky-600 bg-sky-600 text-white shadow-sm' : 'border-slate-200 bg-slate-50 hover:border-sky-400 hover:bg-white text-slate-800'}">
+                                            class="min-w-[130px] px-7 py-3.5 rounded-2xl border-2 border-b-4 text-[1.2em] font-extrabold transition cursor-pointer active:translate-y-0.5 ${selected ? 'border-blue-700 bg-gradient-to-r from-sky-500 to-blue-600 text-white shadow-md' : 'border-slate-200 bg-slate-50 hover:border-sky-400 hover:bg-sky-50 text-slate-800'}">
                                             ${c}
                                         </button>
                                     `;
@@ -835,44 +1097,52 @@
                 } else if (act.type === 'word-form') {
                     const val = typeof saved === 'string' ? saved : '';
                     html = `
-                        <div class="max-w-3xl w-full mx-auto text-center space-y-6">
-                            <div class="flex items-center justify-center gap-2">
-                                <span class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-violet-100 text-violet-800">
-                                    Question ${item.id} of ${total}
+                        <div class="max-w-3xl w-full mx-auto text-center space-y-5 slide-animate">
+                            <div class="flex flex-wrap items-center justify-center gap-2">
+                                <span class="text-[0.8em] font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full bg-blue-100 text-blue-800">
+                                    ${zh ? `第 ${item.id} 題 / 共 ${total} 題` : `Question ${item.id} of ${total}`}
                                 </span>
-                                <span class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-slate-900 text-white">
-                                    Root Word: ${item.root}
+                                <span class="text-[0.85em] font-extrabold uppercase tracking-wider px-4 py-1 rounded-full bg-gradient-to-r from-indigo-600 to-blue-600 text-white shadow-xs">
+                                    ${zh ? `字根：${item.root}` : `Root Word: ${item.root}`}
                                 </span>
                             </div>
-                            <p class="text-xl sm:text-3xl font-bold text-slate-900 leading-relaxed">
-                                ${item.before}
-                                <input type="text" data-field="single" value="${escapeAttr(val)}" placeholder="type form..."
-                                    class="inline-block w-44 sm:w-52 mx-1.5 px-3 py-1.5 text-center rounded-xl border-2 border-violet-300 bg-violet-50/40 text-violet-900 font-extrabold text-xl sm:text-2xl focus:outline-none focus:ring-2 focus:ring-violet-500 focus:bg-white">
-                                ${item.after}
-                            </p>
+                            <div>
+                                <p class="text-[1.4em] sm:text-[1.75em] font-extrabold text-slate-900 leading-relaxed">
+                                    ${item.before}
+                                    <input type="text" data-field="single" value="${escapeAttr(val)}" placeholder="${zh ? '輸入詞性...' : 'type form...'}"
+                                        class="inline-block w-44 sm:w-52 mx-1.5 px-3 py-1.5 text-center rounded-2xl border-2 border-blue-400 bg-blue-50/50 text-blue-900 font-extrabold text-[1em] focus:outline-none focus:ring-4 focus:ring-blue-200 focus:bg-white">
+                                    ${item.after}
+                                </p>
+                                ${zhPill(item.zh)}
+                            </div>
                         </div>
                     `;
                 } else if (act.type === 'synonym') {
                     const newWord = saved?.newWord || '';
                     const revised = saved?.revised || '';
                     html = `
-                        <div class="max-w-3xl w-full mx-auto space-y-5">
+                        <div class="max-w-3xl w-full mx-auto space-y-5 slide-animate">
                             <div class="text-center">
-                                <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-teal-100 text-teal-800 mb-3">
-                                    Question ${item.id} of ${total}
+                                <span class="inline-block text-[0.8em] font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full bg-teal-100 text-teal-800 mb-3">
+                                    ${zh ? `第 ${item.id} 題 / 共 ${total} 題` : `Question ${item.id} of ${total}`}
                                 </span>
-                                <p class="text-xl sm:text-2xl font-bold text-slate-900 leading-relaxed">${item.sentence}</p>
+                                <p class="text-[1.35em] sm:text-[1.6em] font-extrabold text-slate-900 leading-relaxed">${item.sentence}</p>
+                                ${zhPill(item.zh)}
                             </div>
                             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
                                 <div>
-                                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">New Word (Synonym)</label>
+                                    <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-1.5">
+                                        ${zh ? '替換同義詞 (New Word)' : 'New Word (Synonym)'}
+                                    </label>
                                     <input type="text" data-field="newWord" value="${escapeAttr(newWord)}" placeholder="e.g., glad"
-                                        class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-base font-semibold focus:outline-none focus:ring-2 focus:ring-teal-500">
+                                        class="w-full px-4 py-3 rounded-2xl border-2 border-teal-200 bg-teal-50/30 focus:bg-white text-[1.05em] font-bold focus:outline-none focus:border-teal-500">
                                 </div>
                                 <div class="sm:col-span-2">
-                                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Revised Sentence</label>
-                                    <input type="text" data-field="revised" value="${escapeAttr(revised)}" placeholder="Rewrite the entire sentence with your new word..."
-                                        class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-base focus:outline-none focus:ring-2 focus:ring-teal-500">
+                                    <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-1.5">
+                                        ${zh ? '改寫完整句子 (Revised Sentence)' : 'Revised Sentence'}
+                                    </label>
+                                    <input type="text" data-field="revised" value="${escapeAttr(revised)}" placeholder="${zh ? '用新單字改寫整句...' : 'Rewrite the entire sentence with your new word...'}"
+                                        class="w-full px-4 py-3 rounded-2xl border-2 border-teal-200 bg-teal-50/30 focus:bg-white text-[1.05em] font-medium focus:outline-none focus:border-teal-500">
                                 </div>
                             </div>
                         </div>
@@ -880,53 +1150,60 @@
                 } else if (act.type === 'antonym') {
                     const val = typeof saved === 'string' ? saved : '';
                     html = `
-                        <div class="max-w-xl w-full mx-auto text-center space-y-6">
-                            <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-rose-100 text-rose-800">
-                                Word ${item.id} of ${total}
+                        <div class="max-w-xl w-full mx-auto text-center space-y-5 slide-animate">
+                            <span class="inline-block text-[0.8em] font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full bg-teal-100 text-teal-800">
+                                ${zh ? `第 ${item.id} 題 / 共 ${total} 題` : `Word ${item.id} of ${total}`}
                             </span>
-                            <div class="py-6 px-8 rounded-3xl bg-rose-50/70 border border-rose-200">
-                                <div class="text-xs font-bold uppercase tracking-wider text-rose-600 mb-1">Find the Opposite of</div>
-                                <div class="text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">${item.word}</div>
+                            <div class="py-6 px-8 rounded-3xl bg-gradient-to-br from-emerald-50 to-cyan-50 border-2 border-teal-200 shadow-xs">
+                                <div class="text-xs font-extrabold uppercase tracking-wider text-teal-700 mb-1">
+                                    ${zh ? '請寫出這個單字的反義詞' : 'Find the Opposite of'}
+                                </div>
+                                <div class="font-display text-[2.6em] sm:text-[3.1em] font-bold text-slate-900 tracking-tight">${item.word}</div>
+                                ${zhPill(item.zh)}
                             </div>
                             <div>
-                                <input type="text" data-field="single" value="${escapeAttr(val)}" placeholder="Type the antonym here..."
-                                    class="w-full text-center px-5 py-3.5 rounded-2xl border-2 border-slate-300 bg-white text-lg sm:text-xl font-bold focus:outline-none focus:ring-2 focus:ring-rose-500 focus:border-rose-400">
+                                <input type="text" data-field="single" value="${escapeAttr(val)}" placeholder="${zh ? '請輸入反義詞...' : 'Type the antonym here...'}"
+                                    class="w-full text-center px-5 py-3.5 rounded-2xl border-2 border-teal-300 bg-white text-[1.25em] font-extrabold focus:outline-none focus:ring-4 focus:ring-teal-100 focus:border-teal-500">
                             </div>
                         </div>
                     `;
                 } else if (act.type === 'single-text') {
                     const val = typeof saved === 'string' ? saved : '';
-                    const badgeColor = act.id === 7 ? 'bg-blue-100 text-blue-800' : 'bg-orange-100 text-orange-800';
-                    const ringColor = act.id === 7 ? 'focus:ring-blue-500' : 'focus:ring-orange-500';
+                    const isContext = act.id === 7;
+                    const badgeStyle = isContext ? 'bg-teal-100 text-teal-800' : 'bg-purple-100 text-purple-800';
+                    const borderStyle = isContext ? 'border-teal-200 focus:border-teal-500' : 'border-purple-200 focus:border-purple-500';
+
                     html = `
-                        <div class="max-w-3xl w-full mx-auto space-y-6">
+                        <div class="max-w-3xl w-full mx-auto space-y-6 slide-animate">
                             <div class="text-center">
-                                <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full ${badgeColor} mb-3">
-                                    Question ${item.id} of ${total}
+                                <span class="inline-block text-[0.8em] font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full ${badgeStyle} mb-3">
+                                    ${zh ? `第 ${item.id} 題 / 共 ${total} 題` : `Question ${item.id} of ${total}`}
                                 </span>
-                                <p class="text-xl sm:text-2xl font-bold text-slate-900 leading-relaxed">${item.sentence}</p>
+                                <p class="text-[1.35em] sm:text-[1.6em] font-extrabold text-slate-900 leading-relaxed">${item.sentence}</p>
+                                ${zhPill(item.zh)}
                             </div>
                             <div>
-                                <input type="text" data-field="single" value="${escapeAttr(val)}" placeholder="${act.placeholder}"
-                                    class="w-full px-5 py-3.5 rounded-2xl border-2 border-slate-300 bg-slate-50 focus:bg-white text-base sm:text-lg font-medium focus:outline-none focus:ring-2 ${ringColor}">
+                                <input type="text" data-field="single" value="${escapeAttr(val)}" placeholder="${zh ? (isContext ? '請用自己的話寫出意思...' : '請寫出正確的英文搭配詞...') : act.placeholder}"
+                                    class="w-full px-5 py-3.5 rounded-2xl border-2 ${borderStyle} bg-slate-50 focus:bg-white text-[1.1em] font-semibold focus:outline-none">
                             </div>
                         </div>
                     `;
                 } else if (act.type === 'mc-sentence') {
                     html = `
-                        <div class="max-w-3xl w-full mx-auto space-y-6">
+                        <div class="max-w-3xl w-full mx-auto space-y-6 slide-animate">
                             <div class="text-center">
-                                <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 mb-3">
-                                    Question ${item.id} of ${total}
+                                <span class="inline-block text-[0.8em] font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full bg-blue-100 text-blue-800 mb-3">
+                                    ${zh ? `第 ${item.id} 題 / 共 ${total} 題` : `Question ${item.id} of ${total}`}
                                 </span>
-                                <p class="text-xl sm:text-3xl font-bold text-slate-900 leading-snug">${item.q}</p>
+                                <p class="text-[1.45em] sm:text-[1.8em] font-extrabold text-slate-900 leading-snug">${item.q}</p>
+                                ${zhPill(item.zh)}
                             </div>
-                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 pt-1">
                                 ${item.options.map(opt => {
                                     const selected = saved === opt;
                                     return `
                                         <button type="button" data-select-opt="${escapeAttr(opt)}"
-                                            class="p-4 sm:p-5 rounded-2xl border-2 text-base sm:text-lg font-bold transition cursor-pointer ${selected ? 'border-emerald-600 bg-emerald-50 text-emerald-900 shadow-sm' : 'border-slate-200 bg-slate-50/70 hover:border-emerald-400 hover:bg-white text-slate-800'}">
+                                            class="p-4 sm:p-5 rounded-2xl border-2 border-b-4 text-[1.1em] font-extrabold transition cursor-pointer active:translate-y-0.5 ${selected ? 'border-blue-700 bg-gradient-to-br from-sky-500 to-indigo-600 text-white shadow-md' : 'border-slate-200 bg-slate-50 hover:border-blue-300 hover:bg-blue-50/50 text-slate-800'}">
                                             ${opt}
                                         </button>
                                     `;
@@ -938,27 +1215,35 @@
                     const meaningA = saved?.a || '';
                     const meaningB = saved?.b || '';
                     html = `
-                        <div class="max-w-4xl w-full mx-auto space-y-5">
+                        <div class="max-w-4xl w-full mx-auto space-y-5 slide-animate">
                             <div class="flex items-center justify-center gap-3">
-                                <span class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-purple-100 text-purple-800">
-                                    Word ${item.id} of ${total}
+                                <span class="text-[0.8em] font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full bg-purple-100 text-purple-800">
+                                    ${zh ? `第 ${item.id} 題 / 共 ${total} 題` : `Word ${item.id} of ${total}`}
                                 </span>
-                                <span class="text-2xl sm:text-3xl font-extrabold tracking-wide text-purple-900">${item.word}</span>
+                                <span class="font-display text-[1.7em] sm:text-[2em] font-bold tracking-wide bg-gradient-to-r from-violet-700 to-fuchsia-600 bg-clip-text text-transparent">
+                                    ${item.word}
+                                </span>
                             </div>
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                <div class="p-5 rounded-2xl bg-purple-50/50 border border-purple-200 flex flex-col justify-between gap-3">
-                                    <p class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed">
-                                        <span class="font-extrabold text-purple-700 mr-1">A.</span> ${item.a}
-                                    </p>
-                                    <input type="text" data-field="a" value="${escapeAttr(meaningA)}" placeholder="Meaning in sentence A..."
-                                        class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-purple-500">
+                                <div class="p-5 rounded-3xl bg-gradient-to-br from-purple-50 to-fuchsia-50/60 border-2 border-purple-200 flex flex-col justify-between gap-3">
+                                    <div>
+                                        <p class="text-[1.1em] font-bold text-slate-900 leading-relaxed">
+                                            <span class="font-extrabold text-purple-700 mr-1">A.</span> ${item.a}
+                                        </p>
+                                        ${zh ? `<p class="text-[0.9em] font-semibold text-amber-900 bg-amber-50 border border-amber-200 rounded-xl px-3 py-1.5 mt-2">${item.zhA}</p>` : ''}
+                                    </div>
+                                    <input type="text" data-field="a" value="${escapeAttr(meaningA)}" placeholder="${zh ? '寫出在 A 句中的意思...' : 'Meaning in sentence A...'}"
+                                        class="w-full px-4 py-2.5 rounded-xl border-2 border-purple-200 bg-white text-[0.95em] font-medium focus:outline-none focus:border-purple-500">
                                 </div>
-                                <div class="p-5 rounded-2xl bg-purple-50/50 border border-purple-200 flex flex-col justify-between gap-3">
-                                    <p class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed">
-                                        <span class="font-extrabold text-purple-700 mr-1">B.</span> ${item.b}
-                                    </p>
-                                    <input type="text" data-field="b" value="${escapeAttr(meaningB)}" placeholder="Meaning in sentence B..."
-                                        class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-purple-500">
+                                <div class="p-5 rounded-3xl bg-gradient-to-br from-indigo-50 to-purple-50/60 border-2 border-indigo-200 flex flex-col justify-between gap-3">
+                                    <div>
+                                        <p class="text-[1.1em] font-bold text-slate-900 leading-relaxed">
+                                            <span class="font-extrabold text-indigo-700 mr-1">B.</span> ${item.b}
+                                        </p>
+                                        ${zh ? `<p class="text-[0.9em] font-semibold text-amber-900 bg-amber-50 border border-amber-200 rounded-xl px-3 py-1.5 mt-2">${item.zhB}</p>` : ''}
+                                    </div>
+                                    <input type="text" data-field="b" value="${escapeAttr(meaningB)}" placeholder="${zh ? '寫出在 B 句中的意思...' : 'Meaning in sentence B...'}"
+                                        class="w-full px-4 py-2.5 rounded-xl border-2 border-indigo-200 bg-white text-[0.95em] font-medium focus:outline-none focus:border-indigo-500">
                                 </div>
                             </div>
                         </div>
@@ -967,7 +1252,6 @@
 
                 slideContent.innerHTML = html;
 
-                // Apply passage highlight state if on Activity 2
                 if (act.type === 'passage-errors') {
                     applyPassageHighlights();
                 }
@@ -977,35 +1261,44 @@
                 const spans = document.querySelectorAll('#passageBody .err-word');
                 spans.forEach(span => {
                     if (state.highlightPassageErrors) {
-                        span.classList.add('bg-rose-200', 'text-rose-900', 'font-bold', 'px-1', 'rounded');
+                        span.classList.add('bg-rose-200', 'text-rose-900', 'font-extrabold', 'px-1', 'rounded-md', 'underline', 'decoration-wavy', 'decoration-rose-500');
                     } else {
-                        span.classList.remove('bg-rose-200', 'text-rose-900', 'font-bold', 'px-1', 'rounded');
+                        span.classList.remove('bg-rose-200', 'text-rose-900', 'font-extrabold', 'px-1', 'rounded-md', 'underline', 'decoration-wavy', 'decoration-rose-500');
                     }
                 });
                 const btn = document.getElementById('togglePassageHighlightBtn');
                 if (btn) {
-                    btn.textContent = state.highlightPassageErrors ? 'Hide Error Highlights' : 'Highlight Misspelled Words';
+                    btn.textContent = state.highlightPassageErrors
+                        ? (state.showZh ? '隱藏錯誤標示' : 'Hide Error Highlights')
+                        : (state.showZh ? '標示拼錯的字' : 'Highlight Misspelled Words');
                 }
             }
 
-            function updateAnswerPanel(answerStr) {
+            function updateAnswerPanel(item) {
                 const panel = document.getElementById('answerPanel');
                 const textEl = document.getElementById('answerText');
+                const zhEl = document.getElementById('answerZhText');
                 const btn = document.getElementById('revealAnswerBtn');
                 const btnText = document.getElementById('revealBtnText');
+                const zh = state.showZh;
 
-                textEl.textContent = answerStr;
+                textEl.textContent = item.answer;
+
+                if (zh && item.answerZh) {
+                    zhEl.textContent = `中文解析：${item.answerZh}`;
+                    zhEl.classList.remove('hidden');
+                } else {
+                    zhEl.classList.add('hidden');
+                }
 
                 if (state.isAnswerRevealed) {
                     panel.classList.remove('hidden');
-                    btnText.textContent = 'Hide Answer';
-                    btn.classList.remove('bg-emerald-600', 'hover:bg-emerald-700');
-                    btn.classList.add('bg-slate-700', 'hover:bg-slate-800');
+                    btnText.textContent = zh ? '隱藏答案' : 'Hide Answer';
+                    btn.className = 'inline-flex items-center justify-center gap-2 px-5 sm:px-7 py-3 rounded-2xl bg-slate-700 hover:bg-slate-800 active:translate-y-0.5 text-white font-bold text-sm sm:text-base border-b-4 border-slate-900 shadow-md transition cursor-pointer';
                 } else {
                     panel.classList.add('hidden');
-                    btnText.textContent = 'Reveal Answer';
-                    btn.classList.remove('bg-slate-700', 'hover:bg-slate-800');
-                    btn.classList.add('bg-emerald-600', 'hover:bg-emerald-700');
+                    btnText.textContent = zh ? '顯示答案' : 'Reveal Answer';
+                    btn.className = 'inline-flex items-center justify-center gap-2 px-5 sm:px-7 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 active:translate-y-0.5 text-white font-bold text-sm sm:text-base border-b-4 border-teal-700 shadow-md transition cursor-pointer';
                 }
             }
 
@@ -1014,9 +1307,9 @@
                 const act = ACTIVITIES[state.currentActivityId];
                 if (state.currentItemIndex < act.items.length - 1) {
                     state.currentItemIndex++;
-                    renderCurrentSlide();
+                    renderCurrentSlide(false);
                 } else {
-                    showToast(`Completed ${act.shortTitle}!`);
+                    showToast(state.showZh ? `已完成「${act.shortTitleZh}」！` : `Completed ${act.shortTitle}!`);
                     goHome();
                 }
             }
@@ -1025,12 +1318,12 @@
                 if (!state.currentActivityId) return;
                 if (state.currentItemIndex > 0) {
                     state.currentItemIndex--;
-                    renderCurrentSlide();
+                    renderCurrentSlide(false);
                 }
             }
 
             /* =========================================================================
-               5. UTILITIES & EVENT LISTENERS
+               6. UTILITIES & EVENT LISTENERS
                ========================================================================= */
 
             function escapeAttr(str) {
@@ -1060,6 +1353,36 @@
             }
 
             function bindEvents() {
+                // Text Size - / + / Reset buttons
+                document.getElementById('fontDecreaseBtn').addEventListener('click', () => {
+                    if (state.fontScale > 80) {
+                        state.fontScale -= 10;
+                        applyFontScale();
+                        showToast(state.showZh ? `字體大小：${state.fontScale}%` : `Text Size: ${state.fontScale}%`);
+                    }
+                });
+
+                document.getElementById('fontIncreaseBtn').addEventListener('click', () => {
+                    if (state.fontScale < 150) {
+                        state.fontScale += 10;
+                        applyFontScale();
+                        showToast(state.showZh ? `字體大小：${state.fontScale}%` : `Text Size: ${state.fontScale}%`);
+                    }
+                });
+
+                document.getElementById('fontResetBtn').addEventListener('click', () => {
+                    state.fontScale = 100;
+                    applyFontScale();
+                    showToast(state.showZh ? '字體大小已重設為 100%' : 'Text size reset to 100%');
+                });
+
+                // Traditional Chinese Translate Toggle
+                document.getElementById('translateBtn').addEventListener('click', () => {
+                    state.showZh = !state.showZh;
+                    syncStaticTranslations();
+                    showToast(state.showZh ? '已開啟繁體中文翻譯提示' : 'Traditional Chinese translation hidden');
+                });
+
                 // Click on Activity Box from Home Dashboard
                 document.getElementById('categoriesGrid').addEventListener('click', (e) => {
                     const btn = e.target.closest('[data-open-activity]');
@@ -1080,16 +1403,16 @@
                     if (!state.currentActivityId) return;
                     const item = ACTIVITIES[state.currentActivityId].items[state.currentItemIndex];
                     state.isAnswerRevealed = !state.isAnswerRevealed;
-                    updateAnswerPanel(item.answer);
+                    updateAnswerPanel(item);
                 });
 
                 // Jump dropdown inside Activity
                 document.getElementById('itemJumpSelect').addEventListener('change', (e) => {
                     state.currentItemIndex = Number(e.target.value);
-                    renderCurrentSlide();
+                    renderCurrentSlide(false);
                 });
 
-                // Slide interactions (option selection, text input saving, passage highlight toggle)
+                // Slide interactions
                 const slideContent = document.getElementById('slideContent');
 
                 slideContent.addEventListener('click', (e) => {
@@ -1097,13 +1420,7 @@
                     if (optBtn) {
                         const key = getResponseKey(state.currentActivityId, state.currentItemIndex);
                         state.responses[key] = optBtn.dataset.selectOpt;
-                        // Re-render current slide while preserving reveal state
-                        const wasRevealed = state.isAnswerRevealed;
-                        renderCurrentSlide();
-                        if (wasRevealed) {
-                            state.isAnswerRevealed = true;
-                            updateAnswerPanel(ACTIVITIES[state.currentActivityId].items[state.currentItemIndex].answer);
-                        }
+                        renderCurrentSlide(true);
                         return;
                     }
 
@@ -1129,7 +1446,7 @@
                     }
                 });
 
-                // Keyboard ArrowLeft / ArrowRight navigation (when not typing in an input)
+                // Keyboard ArrowLeft / ArrowRight navigation
                 document.addEventListener('keydown', (e) => {
                     if (!state.currentActivityId) return;
                     const tag = document.activeElement?.tagName?.toLowerCase();
@@ -1144,9 +1461,8 @@
                     }
                 });
 
-                // Touch Swipe Support on Slide Stage for Landscape Tablets
+                // Touch Swipe Support on Slide Stage
                 let touchStartX = 0;
-                let touchEndX = 0;
                 const slideStage = document.getElementById('slideStage');
 
                 slideStage.addEventListener('touchstart', (e) => {
@@ -1154,8 +1470,7 @@
                 }, { passive: true });
 
                 slideStage.addEventListener('touchend', (e) => {
-                    touchEndX = e.changedTouches[0].screenX;
-                    const diff = touchStartX - touchEndX;
+                    const diff = touchStartX - e.changedTouches[0].screenX;
                     if (Math.abs(diff) > 60) {
                         if (diff > 0) goNext();
                         else goPrev();
@@ -1172,13 +1487,13 @@
                     studentModal.classList.add('hidden');
                     studentModal.classList.remove('flex');
                     const name = document.getElementById('studentName').value.trim();
-                    document.getElementById('studentInfoBtnLabel').textContent = name ? name : 'Student Info';
+                    document.getElementById('studentInfoBtnLabel').textContent = name ? name : 'Student';
                 };
                 document.getElementById('studentInfoBtn').addEventListener('click', openStudentModal);
                 document.getElementById('closeStudentModalBtn').addEventListener('click', closeStudentModal);
                 document.getElementById('saveStudentBtn').addEventListener('click', () => {
                     closeStudentModal();
-                    showToast('Student info saved');
+                    showToast(state.showZh ? '學生資料已儲存' : 'Student info saved');
                 });
 
                 // Reset Confirmation Modal
@@ -1197,23 +1512,24 @@
                     document.getElementById('studentName').value = '';
                     document.getElementById('studentClass').value = '';
                     document.getElementById('studentDate').value = '';
-                    document.getElementById('studentInfoBtnLabel').textContent = 'Student Info';
+                    document.getElementById('studentInfoBtnLabel').textContent = 'Student';
 
                     confirmModal.classList.add('hidden');
                     confirmModal.classList.remove('flex');
 
                     if (state.currentActivityId) {
-                        renderCurrentSlide();
+                        renderCurrentSlide(false);
                     } else {
                         renderCategoriesDashboard();
                     }
-                    showToast('All answers have been reset');
+                    showToast(state.showZh ? '所有作答已重設' : 'All answers have been reset');
                 });
             }
 
             // Initialize App
             document.addEventListener('DOMContentLoaded', () => {
                 try {
+                    applyFontScale();
                     renderCategoriesDashboard();
                     bindEvents();
                 } catch (err) {
